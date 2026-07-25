@@ -49,6 +49,11 @@ const Contact = () => {
                     <div className="lg:col-span-5 space-y-12">
                         <div className="space-y-10">
                             <div className="group cursor-pointer">
+                                <span className="text-[9px] font-bold uppercase tracking-[.4em] text-text-muted mb-3 block group-hover:text-terracotta transition-colors">Direct Phone</span>
+                                <a href={`tel:${personalData.phone}`} className="text-2xl font-display text-text-primary border-b border-border/20 pb-4 block group-hover:border-terracotta/40 transition-all font-mono">{personalData.phone}</a>
+                            </div>
+
+                            <div className="group cursor-pointer">
                                 <span className="text-[9px] font-bold uppercase tracking-[.4em] text-text-muted mb-3 block group-hover:text-terracotta transition-colors">Direct Mail</span>
                                 <h4 className="text-2xl font-display text-text-primary border-b border-border/20 pb-4 group-hover:border-terracotta/40 transition-all">{personalData.email}</h4>
                             </div>

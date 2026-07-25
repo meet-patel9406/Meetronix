@@ -6,7 +6,7 @@ export const personalData = {
     location: "Ahmedabad, Gujarat, India",
     locationShort: "Gujarat, India",
     availability: "Available for Projects",
-    email: "meetronix010@gmail.com",
+    email: "trevonkastudios@gmail.com",
     phone: "+91 8780971548",
     age: 19,
     experience: "3+ Years",

@@ -52,6 +52,9 @@ const About = () => {
                                 <a href={`mailto:${personalData.email}`} className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-text-muted hover:text-terracotta transition-colors group">
                                     Email <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
                                 </a>
+                                <a href={`tel:${personalData.phone}`} className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-text-muted hover:text-terracotta transition-colors group font-mono">
+                                    {personalData.phone} <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                                </a>
                             </div>
                         </RevealOnScroll>
                     </div>

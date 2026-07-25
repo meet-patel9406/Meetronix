@@ -79,6 +79,16 @@ const Contact = () => {
                                 className="w-full h-full object-cover opacity-90"
                             />
                         </div>
+                        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-4">
+                            <div>
+                                <span className="text-[11px] font-bold text-white/40 uppercase tracking-wider block mb-1">Direct Phone</span>
+                                <a href="tel:+918780971548" className="text-xl md:text-2xl font-light text-white hover:text-[#b9ff66] transition-colors tracking-wide font-mono">+91 8780971548</a>
+                            </div>
+                            <div>
+                                <span className="text-[11px] font-bold text-white/40 uppercase tracking-wider block mb-1">Email</span>
+                                <a href="mailto:trevonkastudios@gmail.com" className="text-base font-light text-white/80 hover:text-white transition-colors">trevonkastudios@gmail.com</a>
+                            </div>
+                        </div>
                     </motion.div>
 
                     {/* Right: Contact Form */}

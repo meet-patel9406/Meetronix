@@ -13,7 +13,7 @@ export const footerData = {
     tagline: "Crafting digital experiences that inspire and convert.",
     quickLinks: ["About", "Portfolio", "Services", "Blog"],
     connect: {
-        email: "meetronix010@gmail.com",
+        email: "trevonkastudios@gmail.com",
         location: "Gujarat, India — Remote Worldwide",
     },
     copyright: `© ${new Date().getFullYear()} Meetronix. All rights reserved. Built with ♥ and React.`,

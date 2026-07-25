@@ -107,6 +107,7 @@ const LeadershipPage = () => {
                     <div className="flex flex-col gap-2">
                         <h3 className="text-[20px] font-bold tracking-tight">Meet Patel</h3>
                         <p className="text-[14px] text-white/50 tracking-wider uppercase">Founder & CEO</p>
+                        <a href="tel:+918780971548" className="text-[14px] text-white/80 hover:text-[#b9ff66] transition-colors tracking-wide mt-1 font-mono">+91 8780971548</a>
                     </div>
                 </div>
 
