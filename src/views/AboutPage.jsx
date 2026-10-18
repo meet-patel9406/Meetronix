@@ -1,15 +1,18 @@
+'use client';
 import React from 'react';
+import dynamic from 'next/dynamic';
 import AboutHero from '../Components/AboutHero';
 import AboutText from '../Components/AboutText';
-import AboutProcess from '../Components/AboutProcess';
-import Testimonial from '../Components/Testimonial';
-import PhotoMarquee from '../Components/PhotoMarquee';
-import AboutLeadership from '../Components/AboutLeadership';
-import Archive from '../Components/Archive';
-import ClientGrid from '../Components/ClientGrid';
-import Stats from '../Components/Stats';
-import Articles from '../Components/Articles';
-import Footer from '../Components/Footer';
+
+const AboutProcess = dynamic(() => import('../Components/AboutProcess'));
+const Testimonial = dynamic(() => import('../Components/Testimonial'));
+const PhotoMarquee = dynamic(() => import('../Components/PhotoMarquee'));
+const AboutLeadership = dynamic(() => import('../Components/AboutLeadership'));
+const Archive = dynamic(() => import('../Components/Archive'));
+const ClientGrid = dynamic(() => import('../Components/ClientGrid'));
+const Stats = dynamic(() => import('../Components/Stats'));
+const Articles = dynamic(() => import('../Components/Articles'));
+const Footer = dynamic(() => import('../Components/Footer'));
 
 const AboutPage = () => {
     return (

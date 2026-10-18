@@ -1,5 +1,14 @@
+'use client';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+import heroBg from '../../assets/Images/hero-bg.webp';
+import heroTxt from '../../assets/Images/HeroTxt.webp';
+import meetImg from '../../assets/Images/meet-patel.webp';
+import krishImg from '../../assets/Images/krish-patel.webp';
+import { preloadLiquidTexture } from '../LiquidHover';
+
+const CRITICAL_ASSETS = [heroBg, heroTxt, meetImg, krishImg];
 
 const Preloader = ({ onComplete }) => {
     const [progress, setProgress] = useState(0);
@@ -8,37 +17,113 @@ const Preloader = ({ onComplete }) => {
     useEffect(() => {
         if (window.lenis) window.lenis.stop();
 
-        let start = null;
-        const duration = 2800; 
+        let isCancelled = false;
+        let loadedCount = 0;
+        const totalItems = CRITICAL_ASSETS.length + 1; // +1 for fonts
+        let allAssetsLoaded = false;
 
-        const animate = (timestamp) => {
-            if (!start) start = timestamp;
-            const elapsed = timestamp - start;
-            const progressRatio = Math.min(elapsed / duration, 1);
-
-            const ease = progressRatio < 0.5
-                ? 4 * progressRatio * progressRatio * progressRatio
-                : 1 - Math.pow(-2 * progressRatio + 2, 3) / 2;
-
-            setProgress(Math.floor(ease * 100));
-
-            if (progressRatio < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                setPhase('burst');
-                setTimeout(() => {
-                    setPhase('revealing');
-                    setTimeout(() => {
-                        if (window.lenis) window.lenis.start();
-                        onComplete();
-                    }, 1400); // Time for the doors to open
-                }, 2600); // Increased time for the brand text to sit and shine! (+1 second)
+        const checkCompletion = () => {
+            if (isCancelled) return;
+            loadedCount += 1;
+            if (loadedCount >= totalItems) {
+                allAssetsLoaded = true;
             }
         };
 
-        requestAnimationFrame(animate);
+        // 1. Preload Three.js texture for LiquidHover
+        if (typeof window !== 'undefined' && heroBg) {
+            preloadLiquidTexture(heroBg);
+        }
+
+        // 2. Preload and GPU-decode critical images
+        CRITICAL_ASSETS.forEach((src) => {
+            if (!src) {
+                checkCompletion();
+                return;
+            }
+            const url = typeof src === 'string' ? src : (src.src || src);
+            const img = new Image();
+            img.src = url;
+
+            const onDone = () => {
+                if (img.decode) {
+                    img.decode().then(checkCompletion).catch(checkCompletion);
+                } else {
+                    checkCompletion();
+                }
+            };
+
+            if (img.complete) {
+                onDone();
+            } else {
+                img.onload = onDone;
+                img.onerror = checkCompletion;
+            }
+        });
+
+        // 3. Preload web fonts
+        if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(checkCompletion).catch(checkCompletion);
+        } else {
+            checkCompletion();
+        }
+
+        // 4. Safety fallback timeout
+        const safetyTimer = setTimeout(() => {
+            allAssetsLoaded = true;
+        }, 7000);
+
+        // 5. Coordinated animation loop
+        let start = null;
+        let currentProgress = 0;
+        let animationFrameId = null;
+        const minDuration = 2200; // Smooth visual duration
+
+        const animate = (timestamp) => {
+            if (isCancelled) return;
+            if (!start) start = timestamp;
+            const elapsed = timestamp - start;
+            const timeRatio = Math.min(elapsed / minDuration, 1);
+            const assetRatio = Math.min(loadedCount / totalItems, 1);
+
+            let targetProgress = 0;
+
+            if (allAssetsLoaded && timeRatio >= 1) {
+                targetProgress = 100;
+            } else {
+                // Cap progress at 90% until all assets are truly loaded and minimum time elapsed
+                targetProgress = Math.min(90, Math.floor(Math.max(timeRatio, assetRatio) * 90));
+            }
+
+            // Smooth increment
+            if (currentProgress < targetProgress) {
+                const step = targetProgress === 100 ? 2 : 1;
+                currentProgress = Math.min(targetProgress, currentProgress + step);
+                setProgress(currentProgress);
+            }
+
+            if (currentProgress >= 100 && allAssetsLoaded && timeRatio >= 1) {
+                setPhase('burst');
+                setTimeout(() => {
+                    if (isCancelled) return;
+                    setPhase('revealing');
+                    setTimeout(() => {
+                        if (isCancelled) return;
+                        if (window.lenis) window.lenis.start();
+                        onComplete();
+                    }, 1400); // Time for the doors to open
+                }, 2400); // Time for the brand text to sit and shine
+            } else {
+                animationFrameId = requestAnimationFrame(animate);
+            }
+        };
+
+        animationFrameId = requestAnimationFrame(animate);
 
         return () => {
+            isCancelled = true;
+            clearTimeout(safetyTimer);
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
             if (window.lenis) window.lenis.start();
         };
     }, [onComplete]);

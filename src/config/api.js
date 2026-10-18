@@ -1,4 +1,4 @@
-const VITE_API_URL = import.meta.env.VITE_API_URL;
+const VITE_API_URL = process.env.NEXT_PUBLIC_API_URL;
 const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
 
 // Automatically use relative paths (proxy) if we're on HTTPS but the API is HTTP

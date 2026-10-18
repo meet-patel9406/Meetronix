@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
@@ -31,13 +32,13 @@ const PortfolioHero = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                    <div className="text-white text-7xl md:text-[110px] font-bold leading-[0.9] tracking-tighter">
+                    <h1 className="text-white text-7xl md:text-[110px] font-bold leading-[0.9] tracking-tighter">
                         <span className="flex items-start">
                             <BlurText text="Latest" delay={30} animateBy="words" direction="bottom" />
                             <sup className="text-xl md:text-3xl font-medium tracking-normal -top-[0.6em] md:-top-[0.8em] relative text-white/80 ml-2">(07)</sup>
                         </span>
                         <BlurText text="Portfolio" delay={30} animateBy="words" direction="bottom" />
-                    </div>
+                    </h1>
                 </motion.div>
 
                 {/* Center: Description */}

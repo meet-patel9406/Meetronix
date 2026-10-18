@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
 import meetImg from '../assets/Proffesional Pic Meet.png';

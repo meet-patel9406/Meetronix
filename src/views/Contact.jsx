@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '../Components/Navbar';
@@ -93,14 +94,14 @@ const Contact = () => {
 
                     {/* Right: Contact Form */}
                     <div className="w-full lg:w-[55%] xl:w-[60%] flex flex-col pt-8 lg:pt-16">
-                        <div className="text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-6">
+                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-6">
                             <BlurText
                                 text="Get In Touch”"
                                 delay={30}
                                 animateBy="words"
                                 direction="bottom"
                             />
-                        </div>
+                        </h1>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}

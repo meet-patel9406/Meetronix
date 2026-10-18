@@ -1,6 +1,7 @@
+'use client';
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import ctaBg from '../assets/Images/cta-bg.png';
+import ctaBg from '../assets/Images/cta-bg.webp';
 
 const CTA = () => {
     const containerRef = useRef(null);

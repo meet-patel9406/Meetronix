@@ -1,3 +1,4 @@
+'use client';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BlurText from './BlurText';
@@ -75,44 +76,64 @@ const Testimonial = () => {
                 {/* 2. Content Layout: Left (Image+Controls) and Right (Quote+Stats) */}
                 <div className="w-full flex flex-col lg:flex-row items-stretch justify-between gap-[60px] lg:gap-[100px]">
 
-                    {/* Left Column (Image & Buttons) */}
-                    <div className="w-full lg:w-[212px] flex flex-col justify-between flex-shrink-0">
+                    {/* Left Column (Image & Carousel Navigation) */}
+                    <div className="w-full lg:w-[240px] flex flex-col justify-start items-center lg:items-start flex-shrink-0">
 
-                        {/* Image+Logo */}
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={current.id}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{ duration: 0.4 }}
-                                className="w-[212px] aspect-[0.7] rounded-[5px] overflow-hidden mb-12 lg:mb-0 bg-[#f4f4f4] relative mx-auto lg:mx-0"
+                        {/* Image Container with Side Arrow Buttons */}
+                        <div className="relative w-[212px] sm:w-[220px] lg:w-[212px] mx-auto lg:mx-0 mb-8 lg:mb-0">
+                            
+                            {/* Left Arrow Button */}
+                            <button
+                                onClick={handlePrev}
+                                aria-label="Previous Testimonial"
+                                className="absolute -left-6 sm:-left-8 lg:-left-7 top-1/2 -translate-y-1/2 z-30 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-white hover:bg-black text-black hover:text-white rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.14)] border border-black/10 active:scale-90 transition-all duration-300 cursor-pointer group/btn"
                             >
-                                <img
-                                    src={current.image}
-                                    alt={current.name}
-                                    className="w-full h-full object-cover grayscale-[20%]"
-                                />
-                                {/* Logo overlay */}
-                                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                    <span className="text-white font-bold tracking-widest text-xl">{current.logoText}</span>
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-
-                        {/* Pagination Controls */}
-                        <div className="hidden lg:flex gap-4">
-                            <button onClick={handlePrev} className="w-12 h-12 flex items-center justify-center bg-[#f7f7f7] hover:bg-[#eaeaea] transition-colors rounded-[5px]">
-                                <svg width="12" height="18" viewBox="0 0 8 14" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover/btn:-translate-x-0.5 transition-transform">
                                     <path d="M7 13L1 7l6-6" />
                                 </svg>
                             </button>
-                            <button onClick={handleNext} className="w-12 h-12 flex items-center justify-center bg-[#f7f7f7] hover:bg-[#eaeaea] transition-colors rounded-[5px]">
-                                <svg width="12" height="18" viewBox="0 0 8 14" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+
+                            {/* Image+Logo */}
+                            <div className="w-full aspect-[0.7] rounded-[6px] overflow-hidden bg-[#f4f4f4] relative shadow-md">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={current.id}
+                                        initial={{ opacity: 0, scale: 0.96 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        exit={{ opacity: 0, scale: 0.96 }}
+                                        transition={{ duration: 0.35 }}
+                                        className="w-full h-full relative"
+                                    >
+                                        <img
+                                            src={current.image}
+                                            alt={current.name}
+                                            className="w-full h-full object-cover grayscale-[20%]"
+                                        />
+                                        {/* Logo overlay */}
+                                        {current.logoText && (
+                                            <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                                <span className="text-white font-bold tracking-widest text-xl drop-shadow-md">
+                                                    {current.logoText}
+                                                </span>
+                                            </div>
+                                        )}
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Right Arrow Button */}
+                            <button
+                                onClick={handleNext}
+                                aria-label="Next Testimonial"
+                                className="absolute -right-6 sm:-right-8 lg:-right-7 top-1/2 -translate-y-1/2 z-30 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-white hover:bg-black text-black hover:text-white rounded-full shadow-[0_4px_24px_rgba(0,0,0,0.14)] border border-black/10 active:scale-90 transition-all duration-300 cursor-pointer group/btn"
+                            >
+                                <svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover/btn:translate-x-0.5 transition-transform">
                                     <path d="M1 13l6-6-6-6" />
                                 </svg>
                             </button>
+
                         </div>
+
                     </div>
 
                     {/* Right Column (Text & Details) */}
@@ -201,21 +222,6 @@ const Testimonial = () => {
                                         </motion.div>
                                     </AnimatePresence>
                                 </div>
-
-                                {/* Mobile Pagination Controls */}
-                                <div className="flex lg:hidden gap-4 mt-4">
-                                    <button onClick={handlePrev} className="w-12 h-12 flex items-center justify-center bg-[#f7f7f7] hover:bg-[#eaeaea] transition-colors rounded-[5px]">
-                                        <svg width="12" height="18" viewBox="0 0 8 14" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M7 13L1 7l6-6" />
-                                        </svg>
-                                    </button>
-                                    <button onClick={handleNext} className="w-12 h-12 flex items-center justify-center bg-[#f7f7f7] hover:bg-[#eaeaea] transition-colors rounded-[5px]">
-                                        <svg width="12" height="18" viewBox="0 0 8 14" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M1 13l6-6-6-6" />
-                                        </svg>
-                                    </button>
-                                </div>
-
                             </div>
                         </div>
 

@@ -1,7 +1,8 @@
+'use client';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Tag, Search, ArrowRight, Calendar, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import RevealOnScroll from '../Components/Common/RevealOnScroll';
 import { useBlogPosts, useFeaturedPost } from '../hooks/useBlog';
 import API from '../config/api';

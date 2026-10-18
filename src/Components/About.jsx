@@ -1,3 +1,4 @@
+'use client';
 import React, { useRef, Suspense } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import BlurText from './BlurText';
@@ -5,6 +6,7 @@ import LiquidHover from './LiquidHover';
 
 import meetImg from '../assets/Images/meet-patel.jpg';
 import krishImg from '../assets/Images/krish-patel.jpg';
+import aboutImg from '../assets/Images/about-img.png';
 
 const About = () => {
     const sectionRef = useRef(null);
@@ -53,11 +55,10 @@ const About = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-left text-[32px] md:text-[52px] lg:text-[72px] leading-[1.08] tracking-[-0.03em] font-[525] text-black w-full"
+                    className="text-left text-[32px] md:text-[52px] lg:text-[62px] leading-[1.08] tracking-[-0.03em] font-[525] text-black w-full"
                     style={{ textIndent: '20%' }}
                 >
-                    Where thoughtful design meets precision engineering. We create premium websites, products, and brands that leave a lasting impression through clarity, craftsmanship, and uncompromising attention to detail.
-                </motion.h2>
+                    Trevonka is an independent design and engineering studio building distinctive brands, digital products, and platforms. We bring strategy, creative direction, and technical expertise together to turn ambitious ideas into things that matter.                </motion.h2>
                 <div className="w-full mb-[100px] md:mb-[140px]"></div>
 
                 {/* Bottom Section: Left Image, Right Text */}
@@ -70,10 +71,17 @@ const About = () => {
                                 style={{ y: imageY, top: "-15%" }}
                                 className="absolute left-0 w-full h-[130%]"
                             >
-                                <Suspense fallback={<div className="w-full h-full bg-[#e0e0e0]" />}>
+                                {/* Guaranteed base static image */}
+                                <img
+                                    src={aboutImg?.src || aboutImg}
+                                    alt="About Trevonka"
+                                    className="absolute inset-0 w-full h-full object-cover object-center select-none"
+                                />
+
+                                <Suspense fallback={null}>
                                     <LiquidHover
-                                        image="https://framerusercontent.com/images/4lJy6CZV8T9kSyNv3RKwekdOjnU.png"
-                                        className="w-full h-full object-cover object-center"
+                                        image={aboutImg?.src || aboutImg}
+                                        className="absolute inset-0 w-full h-full object-cover object-center relative z-10"
                                     />
                                 </Suspense>
                             </motion.div>

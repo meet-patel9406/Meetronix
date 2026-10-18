@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Globe, Smartphone, Database, Gamepad2, Layers, Cpu, Zap, ShieldCheck } from 'lucide-react';

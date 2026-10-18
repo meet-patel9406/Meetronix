@@ -1,20 +1,21 @@
+'use client';
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Hero from '../Components/Hero';
 import About from '../Components/About';
 import ClientMarquee from '../Components/ClientMarquee';
-import PortfolioStack from '../Components/PortfolioStack';
-import PremiumServices from '../Components/PremiumServices';
-import Pricing from '../Components/Pricing';
-import Testimonial from '../Components/Testimonial';
-import Archive from '../Components/Archive';
-import CTA from '../Components/CTA';
-import Stats from '../Components/Stats';
-import Articles from '../Components/Articles';
-import FAQ from '../Components/FAQ';
-import Footer from '../Components/Footer';
-// import ClientSection from '../Components/ClientSection';
-// import Portfolio from '../Components/Portfolio';
-// import Services from '../Components/Services';
+
+// Dynamic code-splitting for below-the-fold components (SSR preserved for SEO)
+const PortfolioStack = dynamic(() => import('../Components/PortfolioStack'));
+const PremiumServices = dynamic(() => import('../Components/PremiumServices'));
+const Pricing = dynamic(() => import('../Components/Pricing'));
+const Testimonial = dynamic(() => import('../Components/Testimonial'));
+const Archive = dynamic(() => import('../Components/Archive'));
+const CTA = dynamic(() => import('../Components/CTA'));
+const Stats = dynamic(() => import('../Components/Stats'));
+const Articles = dynamic(() => import('../Components/Articles'));
+const FAQ = dynamic(() => import('../Components/FAQ'));
+const Footer = dynamic(() => import('../Components/Footer'));
 
 const Home = () => {
     return (
@@ -32,11 +33,6 @@ const Home = () => {
             <Articles />
             <FAQ />
             <Footer />
-            {/* 
-            <ClientSection />
-            <Portfolio />
-            ... 
-            */}
         </div>
     );
 };

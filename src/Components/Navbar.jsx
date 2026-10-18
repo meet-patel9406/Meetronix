@@ -1,9 +1,12 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import meetImg from '../assets/Images/meet-patel.jpg';
-import krishImg from '../assets/Images/krish-patel.jpg';
+import meetImg from '../assets/Images/meet-patel.webp';
+import krishImg from '../assets/Images/krish-patel.webp';
 
 const navLinks = [
     { label: 'Home', num: '01', path: '/' },
@@ -13,8 +16,8 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-    const location = useLocation();
-    const isActive = (path) => location.pathname === path;
+    const pathname = usePathname();
+    const isActive = (path) => pathname === path;
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [isDesktop, setIsDesktop] = useState(true);
@@ -43,7 +46,7 @@ const Navbar = () => {
             <nav id="global-navbar" className="fixed top-6 left-6 right-6 z-40 flex justify-between items-start pointer-events-none mix-blend-difference text-white transition-opacity duration-300">
                 <div className="w-full flex justify-between items-start pointer-events-auto relative">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center gap-2 pt-2 z-[60]">
+                    <Link href="/" className="flex items-center gap-2 pt-2 z-[60]">
                         <img src="/favicon.png" alt="Trevonka Logo" className="object-contain flex-shrink-0" style={{ width: '24px', height: '24px', minWidth: '24px' }} />
                         <span className="text-lg md:text-2xl font-black tracking-widest uppercase font-sans">
                             TREVONKA
@@ -70,7 +73,7 @@ const Navbar = () => {
                                 className={isScrolled ? 'pointer-events-none' : 'pointer-events-auto'}
                             >
                                 <Link
-                                    to={link.path}
+                                    href={link.path}
                                     className={`text-[15px] font-medium transition-colors duration-300 relative group flex items-start text-white`}
                                 >
                                     <span className="tracking-tight">{link.label}</span>
@@ -108,7 +111,7 @@ const Navbar = () => {
 
             {/* Non-Blending Layer: Solid elements that shouldn't invert */}
             {/* Meet the Leadership Box (Desktop) */}
-            <Link to="/leadership" id="global-navbar-solid" className={`fixed top-6 right-6 z-50 ${isScrolled ? 'opacity-0 pointer-events-none translate-y-[-10px]' : 'opacity-100 translate-y-0'} hidden md:flex bg-[#f4f4f4] text-black rounded-lg p-2 items-center gap-2 w-64 shadow-xl border border-white/20 hover:scale-[1.02] active:scale-[0.98] cursor-pointer pointer-events-auto transition-all duration-500`}>
+            <Link href="/leadership" id="global-navbar-solid" className={`fixed top-6 right-6 z-50 ${isScrolled ? 'opacity-0 pointer-events-none translate-y-[-10px]' : 'opacity-100 translate-y-0'} hidden md:flex bg-[#f4f4f4] text-black rounded-lg p-2 items-center gap-2 w-64 shadow-xl border border-white/20 hover:scale-[1.02] active:scale-[0.98] cursor-pointer pointer-events-auto transition-all duration-500`}>
                 <div className="flex -space-x-3 pl-1">
                     <img
                         src={meetImg}
@@ -191,7 +194,7 @@ const Navbar = () => {
                                                 className="w-full text-center"
                                             >
                                                 <Link
-                                                    to={link.path}
+                                                    href={link.path}
                                                     onClick={() => setIsMobileMenuOpen(false)}
                                                     className={`inline-block text-[65px] sm:text-[80px] md:text-[100px] font-serif tracking-tight transition-all duration-500 leading-[1.05]
                                                         ${isActive(link.path) ? 'italic text-white/30' : 'text-white hover:italic hover:text-white/30'}`}

@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import BlurText from './BlurText';
 
 const pricingList = [
@@ -118,7 +120,7 @@ const Pricing = () => {
                             </div>
 
                             {/* Join Button */}
-                            <Link to="/contact" className={`flex flex-col group w-full mb-12 ${plan.dark ? 'text-white' : 'text-black'}`}>
+                            <Link href="/contact" className={`flex flex-col group w-full mb-12 ${plan.dark ? 'text-white' : 'text-black'}`}>
                                 <div className={`flex items-center justify-between pb-3 border-b transition-colors relative ${plan.dark ? 'border-white/20 group-hover:border-white' : 'border-black/20 group-hover:border-black'}`}>
                                     <span className="font-[500] text-[15px] tracking-tight">Join Us Now</span>
                                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter" className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">

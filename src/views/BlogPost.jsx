@@ -1,5 +1,7 @@
+'use client';
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, Calendar, Tag, Share2 } from 'lucide-react';
 import { useBlogPost } from '../hooks/useBlog';
@@ -19,7 +21,7 @@ export default function BlogPost() {
                 {/* Back Button */}
                 <RevealOnScroll>
                     <Link 
-                        to="/blog" 
+                        href="/blog" 
                         className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-text-muted hover:text-terracotta transition-colors mb-12 group"
                     >
                         <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" /> Back to Journal
@@ -141,7 +143,7 @@ function NotFound({ error }) {
                     The article you're looking for might have been moved or deleted.
                     {error && <span className="block mt-2 text-xs italic opacity-50">{error}</span>}
                 </p>
-                <Link to="/blog" className="btn-primary inline-block">Return to Journal</Link>
+                <Link href="/blog" className="btn-primary inline-block">Return to Journal</Link>
             </div>
         </div>
     );

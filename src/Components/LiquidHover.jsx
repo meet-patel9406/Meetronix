@@ -1,3 +1,4 @@
+'use client';
 import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
@@ -52,7 +53,8 @@ void main() {
 
 const LiquidPlane = ({ image }) => {
     const mesh = useRef();
-    const texture = useTexture(image);
+    const imageUrl = typeof image === 'string' ? image : (image?.src || '');
+    const texture = useTexture(imageUrl);
     const { viewport, mouse, size } = useThree();
 
     const uniforms = useMemo(
@@ -100,7 +102,9 @@ const LiquidPlane = ({ image }) => {
 };
 
 const LiquidHover = ({ image, className }) => {
+    const containerRef = useRef(null);
     const [isMobile, setIsMobile] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
         // Detect mobile screen or touch device
@@ -115,21 +119,49 @@ const LiquidHover = ({ image, className }) => {
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
+    useEffect(() => {
+        if (!containerRef.current) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsVisible(entry.isIntersecting);
+            },
+            { rootMargin: '100px' }
+        );
+        observer.observe(containerRef.current);
+        return () => observer.disconnect();
+    }, []);
+
+    const resolvedUrl = typeof image === 'string' ? image : (image?.src || '');
     if (isMobile) {
         return (
-            <div className={`w-full h-full ${className || ''}`}>
-                <img src={image} alt="Background" className="w-full h-full object-cover" />
+            <div ref={containerRef} className={`w-full h-full ${className || ''}`}>
+                <img src={resolvedUrl} alt="Background" className="w-full h-full object-cover" />
             </div>
         );
     }
 
     return (
-        <div className={`w-full h-full ${className || ''}`}>
-            <Canvas camera={{ position: [0, 0, 1] }}>
+        <div ref={containerRef} className={`w-full h-full ${className || ''}`}>
+            <Canvas
+                camera={{ position: [0, 0, 1] }}
+                gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
+                dpr={[1, 1.5]}
+                frameloop={isVisible ? 'always' : 'never'}
+            >
                 <LiquidPlane image={image} />
             </Canvas>
         </div>
     );
+};
+
+export const preloadLiquidTexture = (url) => {
+    if (typeof window !== 'undefined' && url) {
+        try {
+            useTexture.preload(url);
+        } catch (e) {
+            // ignore
+        }
+    }
 };
 
 export default LiquidHover;

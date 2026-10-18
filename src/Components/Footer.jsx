@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import BlurText from './BlurText';
 import heroTxt from '../assets/Images/HeroTxt.webp';
 
@@ -55,7 +57,7 @@ const Footer = () => {
                                 className="text-white block tracking-tighter mt-1 text-[20px] xs:text-[24px] sm:text-[36px] md:text-[60px] lg:text-[75px] xl:text-[90px]"
                             />
                         </div>
-                        <Link to="/contact" className="flex flex-col group w-[180px] mt-12 md:mt-20">
+                        <Link href="/contact" className="flex flex-col group w-[180px] mt-12 md:mt-20">
                             <div className="flex items-center justify-between pb-3 border-b border-white/20 group-hover:border-white transition-colors relative">
                                 <span className="text-white font-[600] text-[15px] tracking-tight">Contact Now</span>
                                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeLinejoin="miter" className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
@@ -73,7 +75,7 @@ const Footer = () => {
                             { n: '03', l: 'About', p: '/about' },
                             { n: '04', l: 'Contact', p: '/contact' }
                         ].map((item, i) => (
-                            <Link key={i} to={item.p} className={`flex justify-between items-center py-5 text-[14px] font-[500] text-white cursor-pointer hover:opacity-70 transition-opacity ${i !== 0 ? 'border-t border-white/10' : ''}`}>
+                            <Link key={i} href={item.p} className={`flex justify-between items-center py-5 text-[14px] font-[500] text-white cursor-pointer hover:opacity-70 transition-opacity ${i !== 0 ? 'border-t border-white/10' : ''}`}>
                                 <span>{item.l}</span>
                                 <span className="text-white/40 text-[11px] font-normal">{item.n}</span>
                             </Link>

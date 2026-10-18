@@ -1,3 +1,4 @@
+'use client';
 import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -32,7 +33,7 @@ const LeadershipPage = () => {
                             The Visionaries Behind Trevonka
                         </span>
 
-                        <div className="flex flex-col items-center overflow-hidden pb-4 px-4 text-center">
+                        <h1 className="flex flex-col items-center overflow-hidden pb-4 px-4 text-center">
                             <div className="flex">
                                 {"OUR".split("").map((char, i) => (
                                     <motion.span
@@ -69,7 +70,7 @@ const LeadershipPage = () => {
                                     </motion.span>
                                 ))}
                             </div>
-                        </div>
+                        </h1>
                     </motion.div>
 
                     {/* Scroll Indicator */}

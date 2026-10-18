@@ -1,3 +1,4 @@
+'use client';
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import BlurText from './BlurText';
@@ -92,7 +93,7 @@ const PremiumServices = () => {
                 {/* 1. Header Bar */}
                 <div className="w-full flex justify-between items-center text-[12px] md:text-[13px] font-normal tracking-normal border-t border-white/20 pt-4 relative">
                     <span className="flex items-center gap-1.5"><span className="text-[10px]">•</span> (03)</span>
-                    <span className="absolute left-1/2 transform -translate-x-1/2">(Premium Services)</span>
+                    <span className="absolute left-1/2 transform -translate-x-1/2">(What we do)</span>
                     <span>© 2025</span>
                 </div>
 
@@ -122,14 +123,14 @@ const PremiumServices = () => {
                         </span>
 
                         <BlurText
-                            text="TREVONKA is a Independent studio shaping timeless brands, scalable products,"
+                            text="TREVONKA builds every kind of technical solution and heavy management systems with AI powered websites and applications."
                             delay={30}
                             animateBy="words"
                             direction="bottom"
                             className="inline text-white"
                         />
                         <BlurText
-                            text=" and modern websites through design & engineering®"
+                            text=" Every problem's core solution is what we build and deliver®."
                             delay={30}
                             animateBy="words"
                             direction="bottom"

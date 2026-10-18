@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ShoppingBag, LayoutDashboard, Palette, Layers, Cpu, Zap, Globe, Rocket } from 'lucide-react';

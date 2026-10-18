@@ -1,7 +1,9 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { projectsData } from '../data/projectsData';
 import RevealOnScroll from './Common/RevealOnScroll';
 import BlurText from './BlurText';
@@ -29,7 +31,7 @@ const Projects = () => {
                     </RevealOnScroll>
                     
                     <RevealOnScroll>
-                        <Link to="/portfolio" className="group flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.4em] text-text-primary hover:text-terracotta transition-colors">
+                        <Link href="/portfolio" className="group flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.4em] text-text-primary hover:text-terracotta transition-colors">
                             View Full Archive <div className="w-10 h-[1px] bg-text-primary group-hover:bg-terracotta group-hover:w-14 transition-all" />
                         </Link>
                     </RevealOnScroll>

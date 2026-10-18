@@ -1,6 +1,7 @@
+'use client';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import faqBg from '../assets/Images/faq-bg.png';
+import faqBg from '../assets/Images/faq-bg.webp';
 
 const faqs = [
     {

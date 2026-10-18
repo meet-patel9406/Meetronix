@@ -1,13 +1,16 @@
+'use client';
+
 import React, { Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import LiquidHover from './LiquidHover';
 import BlurText from './BlurText';
-import heroBg from '../assets/Images/hero-bg.png';
+import heroBg from '../assets/Images/hero-bg.webp';
 import heroTxt from '../assets/Images/HeroTxt.webp';
 
-import meetImg from '../assets/Images/meet-patel.jpg';
-import krishImg from '../assets/Images/krish-patel.jpg';
+import meetImg from '../assets/Images/meet-patel.webp';
+import krishImg from '../assets/Images/krish-patel.webp';
+import { range } from 'three/src/nodes/geometry/RangeNode';
 
 const PlusIcon = ({ className }) => (
     <div className={`absolute w-3 h-3 md:w-4 md:h-4 flex items-center justify-center ${className}`}>
@@ -17,15 +20,35 @@ const PlusIcon = ({ className }) => (
 );
 
 const Hero = () => {
+    const handleExplore = () => {
+        const targetScroll = window.innerHeight * 0.78;
+        if (typeof window !== 'undefined') {
+            if (window.lenis) {
+                window.lenis.scrollTo(targetScroll, { duration: 1.2 });
+            } else {
+                window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+            }
+        }
+    };
+
     return (
         <section className="relative z-10 w-full h-[100dvh] bg-[#0d0d0d] overflow-hidden sticky top-0">
 
             {/* Liquid Hover Background */}
-            <div className="absolute inset-0 z-0">
-                <Suspense fallback={<div className="w-full h-full bg-[#111]" />}>
+            <div className="absolute inset-0 z-0 overflow-hidden bg-[#0d0d0d]">
+                {/* Guaranteed base static background image */}
+                <img
+                    src={heroBg}
+                    alt="Hero Background"
+                    fetchPriority="high"
+                    className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+                />
+
+                {/* Interactive WebGL Liquid Canvas on top */}
+                <Suspense fallback={null}>
                     <LiquidHover
                         image={heroBg}
-                        className="w-full h-full object-cover"
+                        className="absolute inset-0 w-full h-full object-cover relative z-10"
                     />
                 </Suspense>
             </div>
@@ -42,28 +65,32 @@ const Hero = () => {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="flex flex-col items-start pointer-events-auto z-20 shrink-0"
                 >
+                    <h1 className="sr-only">Trevonka — Luxury Digital Production & Creative Engineering Agency</h1>
                     <div className="flex flex-col gap-4 md:gap-6">
                         <div className="text-[15px] sm:text-[16px] md:text-[24px] lg:text-[28px] font-medium leading-[1.5] md:leading-[1.4] text-white tracking-tight max-w-[280px] md:max-w-[420px] lg:max-w-[480px]">
-                            <BlurText 
-                                text="Pick a plan, submit a job request, and your イメージ will kickoff within 24 hours." 
+                            <BlurText
+                                text="We Build powerful systems and platforms with an extensive speed and accuracy"
                                 initialDelay={2200}
-                                delay={40} 
-                                animateBy="words" 
-                                direction="bottom" 
+                                delay={40}
+                                animateBy="words"
+                                direction="bottom"
                             />
                         </div>
                         <div className="text-[13px] sm:text-[14px] md:text-[16px] lg:text-[18px] text-white/60 font-normal leading-[1.6] max-w-[280px] md:max-w-[420px] lg:max-w-[480px]">
-                            <BlurText 
-                                text="We specialize in crafting premium digital experiences that elevate modern brands. Our bespoke approach ensures every interaction feels uniquely yours." 
+                            <BlurText
+                                text="Trevonka Studios bring powerful design presense, and engineering together to build distinctive brands, digital products, heavy ecosystems, and experiences made to move businesses forward."
                                 initialDelay={2200}
-                                delay={20} 
-                                animateBy="words" 
-                                direction="bottom" 
+                                delay={20}
+                                animateBy="words"
+                                direction="bottom"
                             />
                         </div>
                     </div>
 
-                    <button className="mt-6 md:mt-8 text-white font-semibold text-[15px] md:text-[16px] flex items-center gap-2 group relative overflow-hidden pb-1">
+                    <button
+                        onClick={handleExplore}
+                        className="mt-6 md:mt-8 text-white font-semibold text-[15px] md:text-[16px] flex items-center gap-2 group relative overflow-hidden pb-1"
+                    >
                         Explore Now
                         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className="transform group-hover:translate-x-1 transition-transform">
                             <path d="M1 1H9V9M9 1L1 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
@@ -73,7 +100,7 @@ const Hero = () => {
                     </button>
 
                     {/* Mobile Leadership Pill */}
-                    <Link to="/leadership" className="mt-8 md:hidden flex bg-[#f4f4f4]/90 backdrop-blur-sm text-black rounded-lg p-1.5 items-center gap-2 w-[180px] shadow-xl border border-white/20 active:scale-[0.98] transition-all">
+                    <Link href="/leadership" className="mt-8 md:hidden flex bg-[#f4f4f4]/90 backdrop-blur-sm text-black rounded-lg p-1.5 items-center gap-2 w-[180px] shadow-xl border border-white/20 active:scale-[0.98] transition-all">
                         <div className="flex -space-x-2.5 pl-0.5">
                             <img src={meetImg} alt="Meet Patel" className="w-8 h-8 rounded-full border-[2px] border-[#f4f4f4] object-cover grayscale relative z-10" />
                             <img src={krishImg} alt="Krish Patel" className="w-8 h-8 rounded-full border-[2px] border-[#f4f4f4] object-cover grayscale relative z-0" />
