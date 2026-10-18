@@ -3,6 +3,21 @@ import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 
+// Robust helper to extract clean image URL string from string or Next.js static asset object
+const getImageSrc = (img) => {
+    if (!img) return '';
+    if (typeof img === 'string') return img;
+    if (typeof img === 'object') {
+        if (typeof img.src === 'string') return img.src;
+        if (typeof img.src === 'object' && img.src?.src) return img.src.src;
+        if (img.default) {
+            if (typeof img.default === 'string') return img.default;
+            if (img.default?.src) return img.default.src;
+        }
+    }
+    return '';
+};
+
 const ProjectDetailGallery = ({ project, onClose }) => {
     const modalRef = useRef(null);
     const containerRef = useRef(null);
@@ -67,7 +82,7 @@ const ProjectDetailGallery = ({ project, onClose }) => {
     gallerySlides.push({
         type: 'media',
         key: 'hero',
-        image: project.heroImage || project.image,
+        image: getImageSrc(project.heroImage || project.image),
         width: project.heroAspect ? 'w-[90vw] md:w-auto' : 'w-[90vw] md:w-[55vw]',
         height: project.heroAspect ? 'h-auto md:h-[70vh]' : 'h-[55vh] md:h-[70vh]',
         aspect: project.heroAspect || 'aspect-[55/70]',
@@ -87,7 +102,8 @@ const ProjectDetailGallery = ({ project, onClose }) => {
     // 3. Gallery Images (Alternating with solution text)
     if (project.galleryImages && project.galleryImages.length > 0) {
         project.galleryImages.forEach((imgObj, index) => {
-            const img = typeof imgObj === 'string' ? imgObj : imgObj.src;
+            const raw = typeof imgObj === 'string' ? imgObj : (imgObj.src || imgObj);
+            const img = getImageSrc(raw);
             const aspect = typeof imgObj === 'string' ? null : imgObj.aspect;
             const isVertical = typeof imgObj === 'string' ? false : imgObj.isVertical;
 
@@ -101,7 +117,8 @@ const ProjectDetailGallery = ({ project, onClose }) => {
                 image: img,
                 width: widthClass,
                 height: heightClass,
-                aspect: aspectClass
+                aspect: aspectClass,
+                isVertical
             });
 
             // Insert the Solution card after the first media slide
@@ -216,7 +233,7 @@ const ProjectDetailGallery = ({ project, onClose }) => {
                     }}
                 >
                     <motion.img 
-                        src={project.image} 
+                        src={getImageSrc(project.image)} 
                         alt={project.title} 
                         className="w-full h-full object-cover"
                         initial={{ filter: "blur(12px)", scale: 1.1, opacity: 1 }}
@@ -331,16 +348,18 @@ const ProjectDetailGallery = ({ project, onClose }) => {
                                 return (
                                     <motion.div 
                                         key={slide.key}
-                                        initial={{ opacity: 0, y: 120, scale: 0.75, filter: "blur(20px)" }}
-                                        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                                        viewport={{ once: true, amount: 0.15 }}
-                                        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                                        className={`${isDesktop ? slide.width : 'w-full'} ${slide.aspect || ''} shrink-0 ${isDesktop ? slide.height : (slide.isVertical ? 'h-[74vh]' : 'aspect-square h-auto')} rounded-[32px] md:rounded-[40px] relative shadow-2xl ${isDesktop ? 'mr-10 md:mr-20' : 'mb-0'} z-10 ${slide.isHanzoHero ? 'p-[3px] animated-gradient-glow' : 'overflow-hidden'}`}
+                                        initial={{ opacity: 0, y: isDesktop ? 100 : 30, scale: isDesktop ? 0.85 : 0.96 }}
+                                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                        viewport={{ once: true, amount: 0.05 }}
+                                        transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+                                        className={`${isDesktop ? slide.width : 'w-full'} ${slide.aspect || 'aspect-[16/10]'} shrink-0 ${isDesktop ? slide.height : (slide.isVertical ? 'h-[65vh] max-h-[560px]' : 'h-auto')} rounded-[24px] md:rounded-[40px] relative shadow-2xl ${isDesktop ? 'mr-10 md:mr-20' : 'mb-0'} z-10 ${slide.isHanzoHero ? 'p-[3px] animated-gradient-glow' : 'overflow-hidden'}`}
                                     >
-                                        <div className={`w-full h-full relative overflow-hidden flex items-center justify-center ${slide.isHanzoHero ? 'rounded-[29px] md:rounded-[37px] bg-white' : 'bg-[#1a1a1a]'}`}>
-                                            <div 
-                                                className="w-full h-full bg-cover bg-center" 
-                                                style={{ backgroundImage: `url(${slide.image})` }} 
+                                        <div className={`w-full h-full relative overflow-hidden flex items-center justify-center ${slide.isHanzoHero ? 'rounded-[21px] md:rounded-[37px] bg-white' : 'bg-[#141414]'}`}>
+                                            <img 
+                                                src={slide.image} 
+                                                alt={`${project.title} preview`} 
+                                                className="w-full h-full object-cover select-none pointer-events-none"
+                                                loading="lazy"
                                             />
                                         </div>
                                     </motion.div>
@@ -352,11 +371,11 @@ const ProjectDetailGallery = ({ project, onClose }) => {
                                 return (
                                     <motion.div 
                                         key={slide.key}
-                                        initial={{ opacity: 0, x: 100, scale: 0.9, filter: "blur(20px)" }}
-                                        whileInView={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
-                                        viewport={{ once: true, amount: 0.3 }}
-                                        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                                        className={`${isDesktop ? slide.width : 'w-full'} shrink-0 ${isDesktop ? slide.height : 'h-auto py-16'} rounded-[32px] md:rounded-[40px] flex flex-col justify-center p-8 md:p-12 lg:p-20 ${isDesktop ? 'mr-10 md:mr-20' : 'mb-0'} ${pBg}`}
+                                        initial={{ opacity: 0, x: isDesktop ? 100 : 0, y: isDesktop ? 0 : 30, scale: 0.95 }}
+                                        whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                                        viewport={{ once: true, amount: 0.05 }}
+                                        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                                        className={`${isDesktop ? slide.width : 'w-full'} shrink-0 ${isDesktop ? slide.height : 'h-auto py-12 px-6 sm:px-8'} rounded-[24px] md:rounded-[40px] flex flex-col justify-center p-8 md:p-12 lg:p-20 ${isDesktop ? 'mr-10 md:mr-20' : 'mb-0'} ${pBg}`}
                                     >
                                         <h4 
                                             className="text-[12px] font-bold tracking-widest uppercase mb-6"

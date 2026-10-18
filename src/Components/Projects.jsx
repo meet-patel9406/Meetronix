@@ -54,7 +54,7 @@ const Projects = () => {
                         >
                             <div className="relative aspect-video bg-cream-dark overflow-hidden rounded-3xl mb-6 shadow-sm border border-border/20">
                                 <img 
-                                    src={project.image} 
+                                    src={project.image?.src || project.image} 
                                     alt={project.title}
                                     loading="lazy"
                                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
