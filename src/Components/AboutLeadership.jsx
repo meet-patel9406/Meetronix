@@ -26,9 +26,9 @@ const AboutLeadership = () => {
                     >
                         <div className="w-full aspect-[4/5] bg-[#e5e5e5] rounded-[5px] overflow-hidden relative">
                             <img
-                                src={meetImg}
+                                src={meetImg?.src || meetImg}
                                 alt="Meet Patel"
-                                className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                                className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                             />
                         </div>
                         <div className="flex flex-col border-t border-black/20 pt-4">
@@ -51,9 +51,9 @@ const AboutLeadership = () => {
                     >
                         <div className="w-full aspect-[4/5] bg-[#e5e5e5] rounded-[5px] overflow-hidden relative">
                             <img
-                                src={krishImg}
+                                src={krishImg?.src || krishImg}
                                 alt="Krish Patel"
-                                className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                                className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                             />
                         </div>
                         <div className="flex flex-col border-t border-black/20 pt-4">

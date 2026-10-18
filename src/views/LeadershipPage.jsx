@@ -101,7 +101,7 @@ const LeadershipPage = () => {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        src={meetImg}
+                        src={meetImg?.src || meetImg}
                         alt="Meet Patel"
                         className="w-full aspect-[3/4] object-cover rounded-lg transition-all duration-700 shadow-2xl"
                     />
@@ -176,7 +176,7 @@ const LeadershipPage = () => {
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
-                        src={krishImg}
+                        src={krishImg?.src || krishImg}
                         alt="Krish Patel"
                         className="w-full aspect-[3/4] object-cover rounded-lg transition-all duration-700 shadow-2xl"
                     />
