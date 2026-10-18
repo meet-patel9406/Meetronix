@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
-import ReactDOM from 'react-dom';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ExternalLink, Github, X, ArrowRight, Sparkles } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
@@ -60,7 +59,7 @@ const ProjectCard = ({ project, index, setSelectedProject }) => {
                 className="w-full relative aspect-[1.3/1] md:aspect-[1.4/1] overflow-hidden rounded-[16px] bg-[#111]"
             >
                 <img 
-                    src={project.image} 
+                    src={project.image?.src || project.image} 
                     alt={project.title} 
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
