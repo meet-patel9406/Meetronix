@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import meetImg from '../assets/Images/meet-patel.webp';
-import krishImg from '../assets/Images/krish-patel.webp';
 
 const navLinks = [
     { label: 'Home', num: '01', path: '/' },
@@ -83,7 +82,7 @@ const Navbar = () => {
                         ))}
                     </div>
 
-                    {/* Placeholder for Meet the CEO Box to maintain layout on desktop */}
+                    {/* Placeholder for Meet Patel Box to maintain layout on desktop */}
                     <div className={`${isScrolled ? 'hidden' : 'hidden md:block'} w-64`}></div>
 
                     {/* Mobile Menu Button (Visible on mobile always, visible and centered on desktop when scrolled) */}
@@ -110,31 +109,18 @@ const Navbar = () => {
             </nav>
 
             {/* Non-Blending Layer: Solid elements that shouldn't invert */}
-            {/* Meet the Leadership Box (Desktop) */}
-            <Link href="/leadership" id="global-navbar-solid" className={`fixed top-6 right-6 z-50 ${isScrolled ? 'opacity-0 pointer-events-none translate-y-[-10px]' : 'opacity-100 translate-y-0'} hidden md:flex bg-[#f4f4f4] text-black rounded-lg p-2 items-center gap-2 w-64 shadow-xl border border-white/20 hover:scale-[1.02] active:scale-[0.98] cursor-pointer pointer-events-auto transition-all duration-500`}>
-                <div className="flex -space-x-3 pl-1">
-                    <img
-                        src={meetImg}
-                        alt="Meet Patel"
-                        className="w-11 h-11 rounded-full border-[2.5px] border-[#f4f4f4] object-cover grayscale relative z-10"
-                    />
-                    <img
-                        src={krishImg}
-                        alt="Krish Patel"
-                        className="w-11 h-11 rounded-full border-[2.5px] border-[#f4f4f4] object-cover grayscale relative z-0"
-                    />
-                </div>
-                <div className="flex flex-col flex-grow ml-1">
-                    <div className="flex justify-between items-center w-full">
-                        <span className="text-[13px] font-bold tracking-tight">Our Leadership</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-black transform -rotate-45">
-                            <path d="M7 17l9.2-9.2M17 17V7H7" />
-                        </svg>
-                    </div>
-                    <div className="flex flex-col mt-0.5">
-                        <span className="text-[11px] font-medium text-gray-800">Meet & Krish</span>
-                        <span className="text-[9px] font-semibold text-gray-500 tracking-wider">CO-FOUNDERS</span>
-                    </div>
+            {/* Meet Patel Box (Desktop) */}
+            <Link href="/leadership" id="global-navbar-solid" className={`fixed top-6 right-6 z-50 ${isScrolled ? 'opacity-0 pointer-events-none translate-y-[-10px]' : 'opacity-100 translate-y-0'} hidden md:flex bg-[#f4f4f4] text-black rounded-lg p-2 items-center gap-3 w-64 shadow-xl border border-white/20 hover:scale-[1.02] active:scale-[0.98] cursor-pointer pointer-events-auto transition-all duration-500`}>
+                <img
+                    src={meetImg}
+                    alt="Meet Patel"
+                    className="w-11 h-11 rounded-full border-[2.5px] border-[#f4f4f4] object-cover grayscale flex-shrink-0"
+                />
+                <div className="flex justify-between items-center flex-grow pr-1">
+                    <span className="text-[13px] font-bold tracking-tight">Meet Patel</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-black transform -rotate-45">
+                        <path d="M7 17l9.2-9.2M17 17V7H7" />
+                    </svg>
                 </div>
             </Link>
 

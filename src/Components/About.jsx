@@ -4,8 +4,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import BlurText from './BlurText';
 import LiquidHover from './LiquidHover';
 
-import meetImg from '../assets/Images/meet-patel.jpg';
-import krishImg from '../assets/Images/krish-patel.jpg';
 import aboutImg from '../assets/Images/about-img.png';
 
 const About = () => {

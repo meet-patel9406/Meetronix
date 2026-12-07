@@ -110,7 +110,6 @@ const jsonLd = {
             founder: {
                 '@type': 'Person',
                 name: 'Meet Patel',
-                jobTitle: 'Founder & Full Stack Engineer',
             },
             contactPoint: {
                 '@type': 'ContactPoint',
@@ -133,7 +132,6 @@ const jsonLd = {
             '@type': 'Person',
             '@id': 'https://meetronix.vercel.app/#person',
             name: 'Meet Patel',
-            jobTitle: 'Full Stack Engineer & Designer',
             url: 'https://meetronix.vercel.app',
             worksFor: {
                 '@id': 'https://meetronix.vercel.app/#organization',

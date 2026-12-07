@@ -1,14 +1,14 @@
 import LeadershipPage from '../../views/LeadershipPage';
 
 export const metadata = {
-    title: 'Leadership & Visionaries — Meet & Krish Patel',
-    description: 'Meet the visionaries behind Trevonka: Meet Patel (Founder & Full Stack Engineer) and Krish Patel (Co-Founder & Creative Director).',
+    title: 'Meet Patel',
+    description: 'Meet Patel — Trevonka.',
     alternates: {
         canonical: '/leadership',
     },
     openGraph: {
-        title: 'Leadership & Visionaries — Meet & Krish Patel | Trevonka',
-        description: 'Meet the visionaries behind Trevonka: Meet Patel and Krish Patel.',
+        title: 'Meet Patel | Trevonka',
+        description: 'Meet Patel — Trevonka.',
         url: 'https://meetronix.vercel.app/leadership',
     },
 };

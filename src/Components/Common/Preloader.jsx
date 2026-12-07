@@ -5,10 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import heroBg from '../../assets/Images/hero-bg.webp';
 import heroTxt from '../../assets/Images/HeroTxt.webp';
 import meetImg from '../../assets/Images/meet-patel.webp';
-import krishImg from '../../assets/Images/krish-patel.webp';
 import { preloadLiquidTexture } from '../LiquidHover';
 
-const CRITICAL_ASSETS = [heroBg, heroTxt, meetImg, krishImg];
+const CRITICAL_ASSETS = [heroBg, heroTxt, meetImg];
 
 const Preloader = ({ onComplete }) => {
     const [progress, setProgress] = useState(0);

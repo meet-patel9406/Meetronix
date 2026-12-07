@@ -9,7 +9,6 @@ import heroBg from '../assets/Images/hero-bg.webp';
 import heroTxt from '../assets/Images/HeroTxt.webp';
 
 import meetImg from '../assets/Images/meet-patel.webp';
-import krishImg from '../assets/Images/krish-patel.webp';
 import { range } from 'three/src/nodes/geometry/RangeNode';
 
 const PlusIcon = ({ className }) => (
@@ -99,16 +98,10 @@ const Hero = () => {
                         <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
                     </button>
 
-                    {/* Mobile Leadership Pill */}
-                    <Link href="/leadership" className="mt-8 md:hidden flex bg-[#f4f4f4]/90 backdrop-blur-sm text-black rounded-lg p-1.5 items-center gap-2 w-[180px] shadow-xl border border-white/20 active:scale-[0.98] transition-all">
-                        <div className="flex -space-x-2.5 pl-0.5">
-                            <img src={meetImg} alt="Meet Patel" className="w-8 h-8 rounded-full border-[2px] border-[#f4f4f4] object-cover grayscale relative z-10" />
-                            <img src={krishImg} alt="Krish Patel" className="w-8 h-8 rounded-full border-[2px] border-[#f4f4f4] object-cover grayscale relative z-0" />
-                        </div>
-                        <div className="flex flex-col ml-1 justify-center">
-                            <span className="text-[11px] font-bold tracking-tight leading-none mb-[2px]">Our Leadership</span>
-                            <span className="text-[8px] font-semibold text-gray-500 tracking-widest leading-none uppercase">Meet & Krish</span>
-                        </div>
+                    {/* Mobile Profile Pill */}
+                    <Link href="/leadership" className="mt-8 md:hidden flex bg-[#f4f4f4]/90 backdrop-blur-sm text-black rounded-lg p-1.5 pr-3.5 items-center gap-2.5 w-fit shadow-xl border border-white/20 active:scale-[0.98] transition-all">
+                        <img src={meetImg} alt="Meet Patel" className="w-8 h-8 rounded-full border-[2px] border-[#f4f4f4] object-cover grayscale" />
+                        <span className="text-[11px] font-bold tracking-tight leading-none">Meet Patel</span>
                     </Link>
                 </motion.div>
 
