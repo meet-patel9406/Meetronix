@@ -488,6 +488,7 @@ export function installOutdoor(group, data, glow) {
   }));
   const skyDome = addMesh(root, trackGeo(new T.SphereGeometry(92, 48, 32)), skyMat, 2.35, 1.65, -2.5);
   skyDome.renderOrder = -10;
+  const lanternHalos = [];
 
   // --- 2. CONTINUOUS ROLLING SNOWY HILLS WRAPPING ENTIRE HORIZON & FLANKS ---
   const hillMats = [
@@ -496,7 +497,6 @@ export function installOutdoor(group, data, glow) {
     trackMat(new T.MeshLambertMaterial({ color: 0x627ca4, emissive: 0x2b3e62, emissiveIntensity: 0.55 }), 0.55),
   ];
   const hillSpecs = [
-    // Far ridge across entire panorama (-75 to +75)
     [-68, -0.5, -52, 24, 7.2, 11, 0],
     [-46, -0.5, -54, 24, 6.8, 10, 0],
     [-22, -0.5, -52, 24, 7.4, 10, 0],
@@ -504,14 +504,12 @@ export function installOutdoor(group, data, glow) {
     [26,  -0.5, -51, 25, 7.0, 10, 0],
     [50,  -0.5, -53, 25, 7.5, 11, 0],
     [72,  -0.5, -50, 22, 6.6, 10, 0],
-    // Mid snowy hills
     [-62, -0.4, -43, 20, 4.8, 9, 1],
     [-40, -0.4, -44, 20, 5.1, 8, 1],
     [-16, -0.4, -44, 22, 5.2, 8, 1],
     [10,  -0.4, -43, 21, 5.5, 8, 1],
     [34,  -0.4, -43, 22, 5.0, 9, 1],
     [58,  -0.4, -42, 20, 4.9, 9, 1],
-    // Gentle low snowbanks behind the second row of cottages
     [-50, -0.3, -36, 18, 2.7, 7, 2],
     [-24, -0.3, -36, 18, 2.6, 7, 2],
     [4,   -0.3, -37, 20, 2.9, 7, 2],
@@ -545,7 +543,6 @@ export function installOutdoor(group, data, glow) {
   addMesh(root, unitBox, snowBrightMat, 0.25 + wallLen / 2, 0.48, -9.7, wallLen + 0.04, 0.12, 0.46);
 
   // Stone gate pillars with snow caps & warm lantern caps
-  const lanternHalos = [];
   for (const px of [-1.48, 0.28]) {
     addMesh(root, unitBox, stoneWallMat, px, 0.34, -9.7, 0.52, 0.98, 0.52);
     addMesh(root, unitBox, stoneDarkMat, px, 0.85, -9.7, 0.60, 0.08, 0.60);

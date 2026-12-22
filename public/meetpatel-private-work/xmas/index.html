@@ -2,17 +2,17 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Eve · Explore the room</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171512;color:#fff7e8;font:15px system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-header,footer{position:fixed;left:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#211d18eb;border:1px solid #776a54;border-radius:10px;padding:9px 12px;max-width:calc(100vw - 32px)}header{top:14px}footer{bottom:14px;font-size:13px;color:#e2d8c8}h1{font:22px Georgia;margin:0 8px 0 0}button{font:inherit;background:#39342f;color:inherit;border:1px solid #887c69;border-radius:6px;padding:6px 10px;cursor:pointer}button[aria-pressed=true]{background:#f1d7a3;color:#302414}output{font-variant-numeric:tabular-nums}#error{position:fixed;top:78px;background:#432f23}
+*{box-sizing:border-box}body{margin:0;background:#171512;color:#fff7e8;font:14px system-ui,-apple-system,sans-serif}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(18,17,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,226,176,.22);border-radius:999px;padding:6px 10px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.36)}header{top:14px;padding:5px 8px 5px 14px}footer{bottom:14px;font-size:12px;color:#dfd4c3;padding:6px 12px}h1{font:19px Georgia,serif;margin:0 6px 0 0;letter-spacing:.2px;color:#fff2d6}button{font:500 13px system-ui,-apple-system,sans-serif;background:rgba(255,244,224,.10);color:#f7ebd6;border:1px solid rgba(255,226,176,.16);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background .15s ease,transform .12s ease}button:hover{background:rgba(255,244,224,.18)}button[aria-pressed=true]{background:#f1d7a3;color:#2b1f10;border-color:transparent;font-weight:600}output{font-variant-numeric:tabular-nums;opacity:.85}#error{position:fixed;top:78px;background:#432f23;padding:6px 12px;border-radius:10px}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle at center,transparent 34%,rgba(33,17,11,.19) 77%);background-size:3px 3px}header,footer,#error{z-index:1}
 #stick,.touchHelp{display:none}
-@media(any-pointer:coarse){
-  header{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));gap:5px;padding:5px 7px}
-  h1{font-size:18px}button{font-size:13px;min-height:42px}
-  #stick{display:grid;place-items:center;position:fixed;z-index:2;left:max(20px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:102px;height:102px;border:1px solid #d7ba8466;border-radius:50%;background:#231c1780;touch-action:none;user-select:none}
-  #stick span{width:42px;height:42px;border-radius:50%;background:#d5b884a8;box-shadow:inset 0 0 0 1px #ffe2b2a6;pointer-events:none}
+@media(any-pointer:coarse),(max-width:760px){
+  header{top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);gap:5px;padding:4px 6px 4px 12px}
+  h1{font-size:15px;margin:0 4px 0 0}button{font-size:11.5px;min-height:32px;padding:5px 10px}
+  #stick{display:grid;place-items:center;position:fixed;z-index:2;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:86px;height:86px;border:1px solid rgba(255,226,176,.26);border-radius:50%;background:rgba(18,17,22,.56);backdrop-filter:blur(8px);touch-action:none;user-select:none}
+  #stick span{width:34px;height:34px;border-radius:50%;background:rgba(241,215,163,.76);box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none}
   .desktopHelp{display:none}.touchHelp{display:inline}
-  footer{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));font-size:11px;max-width:calc(100vw - 146px)}
+  footer{left:auto;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:10.5px;padding:5px 10px;max-width:calc(100vw - 122px)}
 }
 </style>
 <canvas tabindex="0" aria-label="Explore the Christmas Eve room"></canvas>

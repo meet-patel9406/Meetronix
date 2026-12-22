@@ -125,50 +125,49 @@ function injectStyles() {
       position: fixed;
       z-index: 5;
       left: 50%;
-      bottom: 58px;
+      bottom: 56px;
       transform: translateX(-50%);
       display: none;
       align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
       justify-content: center;
-      max-width: calc(100vw - 24px);
-      background: rgba(16, 23, 38, 0.88);
-      border: 1.5px solid #c99d59;
+      max-width: calc(100vw - 20px);
+      background: rgba(18, 17, 22, 0.72);
+      border: 1px solid rgba(255, 226, 176, 0.22);
       border-radius: 999px;
-      padding: 8px 12px;
-      box-shadow: 0 12px 34px rgba(0,0,0,0.52), 0 0 24px rgba(255,200,110,0.22);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 5px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.44);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     #yard-bar.show { display: flex; }
     .yb-btn {
-      font: 600 13.5px system-ui, -apple-system, sans-serif;
-      min-height: 38px;
-      padding: 7px 16px;
+      font: 500 13px system-ui, -apple-system, sans-serif;
+      min-height: 34px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      border: 1.5px solid #9d7d4b;
-      background: #222e47;
-      color: #eef4ff;
+      border: 1px solid transparent;
+      background: rgba(255, 244, 224, 0.10);
+      color: #f7ebd6;
       white-space: nowrap;
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .yb-btn:hover { background: #2d3e60; transform: translateY(-1px); }
+    .yb-btn:hover { background: rgba(255, 244, 224, 0.18); transform: translateY(-1px); }
     .yb-btn.fire {
       background: linear-gradient(180deg, #c6352e 0%, #8c1b1b 100%);
-      border-color: #f4cd7d;
       color: #fff6e6;
-      box-shadow: 0 0 18px rgba(255,152,86,0.38);
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(210, 62, 50, 0.42);
     }
     .yb-btn.fire:hover {
       background: linear-gradient(180deg, #dc4139 0%, #9f2222 100%);
-      box-shadow: 0 0 26px rgba(255,190,104,0.62);
     }
     .yb-btn[aria-pressed="true"] {
-      background: linear-gradient(180deg, #f3d289 0%, #d4a44e 100%);
-      color: #2b1a0c;
-      border-color: #fff2cf;
+      background: #f1d7a3;
+      color: #2b1f10;
+      font-weight: 600;
     }
 
     #yard-hint {
@@ -189,9 +188,17 @@ function injectStyles() {
     }
     #yard-hint.show { display: block; }
 
-    @media (any-pointer: coarse) {
-      #yard-bar { bottom: 132px; gap: 6px; padding: 6px 9px; }
-      .yb-btn { font-size: 12px; min-height: 40px; padding: 6px 12px; }
+    @media (any-pointer: coarse), (max-width: 760px) {
+      #yard-bar {
+        top: max(64px, calc(env(safe-area-inset-top) + 56px));
+        bottom: auto;
+        gap: 4px;
+        padding: 4px;
+      }
+      .yb-btn { font-size: 11.5px; min-height: 32px; padding: 5px 10px; }
+      #door-popup .dp-title { font-size: 12px; }
+      #door-popup .dp-sub { font-size: 10px; }
+      #bench-popup { font-size: 9.5px; padding: 2px 7px; min-height: 0; }
       #yard-hint { display: none !important; }
     }
   `;
@@ -468,11 +475,12 @@ export function installYard(world, camera, canvas, glow, getState) {
         position: fixed; z-index: 4; left: 0; top: 0;
         transform: translate(-50%, -50%);
         cursor: pointer; user-select: none; display: none;
-        align-items: center; gap: 6px;
-        background: linear-gradient(180deg, #fff6e3 0%, #f1d9ad 100%);
-        color: #3a1f12; border: 2px solid #c99445; border-radius: 999px;
-        padding: 5px 12px; font: 700 12px Georgia, serif; white-space: nowrap;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.48), 0 0 14px rgba(255,204,112,0.32);
+        align-items: center; gap: 4px;
+        background: rgba(255, 244, 218, 0.90);
+        color: #3a1f12; border: 1.5px solid #c99445; border-radius: 999px;
+        padding: 3px 9px; min-height: 0; font: 600 10.5px system-ui, -apple-system, sans-serif;
+        white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.35);
       }
   `;
   document.head.appendChild(benchStyle);
@@ -1001,20 +1009,21 @@ export function installYard(world, camera, canvas, glow, getState) {
           }
         }
       } else if (!isSeated) {
-        // Anchor "Sit on bench" cleanly across the middle of the wooden backrest
-        anchor.set(bX + 0.06, 0.56, bZ + 0.24);
+        // Anchor tiny subtle "Sit on bench" badge right on the open right seat beside Meet
+        anchor.set(bX + 0.34, 0.44, bZ + 0.08);
         camera.getWorldDirection(camDir);
         toAnchor.subVectors(anchor, camera.position);
         const dist = toAnchor.length();
-        if (camDir.dot(toAnchor) > 0 && dist < 9.0) {
+        const minTop = window.innerWidth <= 760 ? 112 : 72;
+        if (camDir.dot(toAnchor) > 0 && dist < 5.5) {
           anchor.project(camera);
           const x = (anchor.x * 0.5 + 0.5) * window.innerWidth;
           const y = (-anchor.y * 0.5 + 0.5) * window.innerHeight;
-          if (anchor.z < 1 && x > 48 && x < window.innerWidth - 48 && y > 68 && y < window.innerHeight - 68) {
+          if (anchor.z < 1 && x > 40 && x < window.innerWidth - 40 && y > minTop && y < window.innerHeight - 68) {
             benchPopup.style.display = 'flex';
             benchPopup.style.left = `${x.toFixed(1)}px`;
             benchPopup.style.top = `${y.toFixed(1)}px`;
-            const sc = T.MathUtils.clamp(1.04 - dist * 0.05, 0.78, 1.0);
+            const sc = T.MathUtils.clamp(0.96 - dist * 0.05, 0.72, 0.92);
             benchPopup.style.transform = `translate(-50%, -50%) scale(${sc.toFixed(3)})`;
           } else {
             benchPopup.style.display = 'none';

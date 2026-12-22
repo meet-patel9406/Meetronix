@@ -7,6 +7,7 @@ import {createLoader} from './loader.js';
 const loader = createLoader();
 
 const canvas = document.querySelector('canvas');
+document.addEventListener('contextmenu', e => e.preventDefault());
 const handheld=matchMedia('(any-pointer: coarse)').matches;
 const error = document.querySelector('#error');
 let gpu;
@@ -297,19 +298,23 @@ function install(data){
     camera.lookAt(data.look[0],data.look[1],-data.look[2]);
   }
 }
-let score,context,decoded,preloadedWav,source,musicRequest=0,userMuted=false;
+let score,context,decoded,preloadedWav,source,musicRequest=0,userMuted=false,musicStarted=false;
 const sound=document.querySelector('#sound');
 function stopMusic(){
   musicRequest++;
+  musicStarted=false;
   if(source){source.stop();source.disconnect();source=null;}
   sound.textContent='Play music';sound.setAttribute('aria-pressed','false');
 }
 async function startMusic(offset=0){
+  if(userMuted)return;
   const request=++musicRequest,started=performance.now();
-  sound.textContent='Loading music…';sound.setAttribute('aria-pressed','true');
+  if(!musicStarted){sound.textContent='Mute music';sound.setAttribute('aria-pressed','true');}
   try{
     context??=new (window.AudioContext||window.webkitAudioContext)();
-    await context.resume();
+    if(context.state==='suspended'){
+      context.resume().catch(()=>{});
+    }
     decoded??=(preloadedWav
       ? Promise.resolve(preloadedWav.slice(0))
       : fetch('/meetpatel-private-work/xmas/sound.wav?v=original').then(r=>{
@@ -317,13 +322,14 @@ async function startMusic(offset=0){
         })
     ).then(bytes=>context.decodeAudioData(bytes));
     const buffer=await decoded;
-    if(request!==musicRequest)return;
+    if(request!==musicRequest||userMuted)return;
     if(source){source.stop();source.disconnect();}
     source=context.createBufferSource();source.buffer=buffer;source.loop=true;
     if(lit&&sceneData){source.loopStart=sceneData.reference.starTime+1.85;source.loopEnd=sceneData.reference.coda;}
     source.connect(context.destination);
     source.start(0,(offset+(performance.now()-started)/1000)%buffer.duration);
-    sound.textContent='Mute music';
+    musicStarted=true;
+    sound.textContent='Mute music';sound.setAttribute('aria-pressed','true');
   }catch(e){
     if(request!==musicRequest)return;
     decoded=null;stopMusic();sound.textContent='Retry music';sound.title=e.message;
@@ -331,14 +337,20 @@ async function startMusic(offset=0){
 }
 sound.onclick=()=>{
   userMuted=sound.getAttribute('aria-pressed')==='true';
-  if(userMuted)stopMusic();else startMusic(lit||transition?shownTime:0);
+  if(userMuted)stopMusic();else{userMuted=false;startMusic(lit||transition?shownTime:0);}
 };
-function firstInteraction(e){
-  if(e.target.closest?.('button')||e.code==='KeyL'||userMuted||musicRequest)return;
-  startMusic(lit||transition?shownTime:0);
+function unlockMusic(e){
+  if(userMuted||e.target?.closest?.('#sound'))return;
+  if(context&&context.state==='suspended'){
+    context.resume().catch(()=>{});
+  }
+  if(!musicStarted){
+    startMusic(lit||transition?shownTime:0);
+  }
 }
-document.addEventListener('pointerup',firstInteraction);
-document.addEventListener('keydown',firstInteraction);
+document.addEventListener('pointerdown',unlockMusic,{passive:true});
+document.addEventListener('pointerup',unlockMusic,{passive:true});
+document.addEventListener('keydown',unlockMusic);
 async function waitFrames(n=2){
   for(let i=0;i<n;i++)await new Promise(r=>requestAnimationFrame(r));
 }
@@ -366,6 +378,7 @@ async function sync(){
     ]);
     loader.setProgress(88,'Lighting the candles & fairy lights…');
     await waitFrames(3);
+    if(!userMuted)startMusic(0);
     error.textContent='';
   }catch(e){error.textContent=e.message;}
   finally{clearTimeout(safety);loader.finish();}
@@ -378,14 +391,19 @@ addEventListener('keydown',e=>{
   if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code);}
 });
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
-let lookId=null,lastX=0,lastY=0;
+let lookId=null,lastX=0,lastY=0,lookVelX=0,lookVelY=0;
 canvas.onpointerdown=e=>{
   if(lookId!==null)return;
-  canvas.focus();lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId);
+  canvas.focus();lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;lookVelX=0;lookVelY=0;canvas.setPointerCapture(lookId);
 };
 canvas.onpointermove=e=>{
   if(lookId!==e.pointerId)return;
-  camera.rotation.y-=(e.clientX-lastX)*.004;camera.rotation.x=T.MathUtils.clamp(camera.rotation.x-(e.clientY-lastY)*.004,-1.45,1.45);
+  const dx=e.clientX-lastX,dy=e.clientY-lastY;
+  const sens=(handheld||innerWidth<=760)?.0068:.004;
+  const dYaw=-dx*sens,dPitch=-dy*sens;
+  camera.rotation.y+=dYaw;
+  camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+dPitch,-1.45,1.45);
+  lookVelX=dYaw*28;lookVelY=dPitch*28;
   lastX=e.clientX;lastY=e.clientY;
 };
 canvas.onlostpointercapture=e=>{if(e.pointerId===lookId)lookId=null;};
@@ -410,13 +428,29 @@ function open(x,z){
   return x>r&&x<bounds[0]-r&&z>-bounds[2]+r&&z<3-r&&!blockers.some(([a,b,c,d])=>x>a-r&&x<b+r&&z>c-r&&z<d+r);
 }
 let scale=Math.min(devicePixelRatio,handheld?1:1.25);
-function resize(){gpu.setPixelRatio(scale);gpu.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+function resize(){
+  gpu.setPixelRatio(scale);gpu.setSize(innerWidth,innerHeight,false);
+  const aspect=innerWidth/Math.max(1,innerHeight);
+  camera.aspect=aspect;
+  // Widen vertical FOV on portrait phones so horizontal view isn't cramped
+  camera.fov=aspect<1?Math.min(94,72+(1-aspect)*38):72;
+  camera.updateProjectionMatrix();
+}
 addEventListener('resize',resize);resize();
 let prev=performance.now(),sample=prev,count=0;
 function draw(now){
   const dt=Math.min((now-prev)/1000,.05);prev=now;
   if(room){
     snowMaterial.uniforms.time.value=now*.001;
+    if(lookId===null&&(Math.abs(lookVelX)>.001||Math.abs(lookVelY)>.001)){
+      camera.rotation.y+=lookVelX*dt;
+      camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+lookVelY*dt,-1.45,1.45);
+      lookVelX=T.MathUtils.damp(lookVelX,0,9.5,dt);
+      lookVelY=T.MathUtils.damp(lookVelY,0,9.5,dt);
+    }else if(lookId!==null){
+      lookVelX=T.MathUtils.damp(lookVelX,0,14,dt);
+      lookVelY=T.MathUtils.damp(lookVelY,0,14,dt);
+    }
     const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b));
     camera.rotation.y+=axis('ArrowLeft','ArrowRight')*dt*1.6;
     camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+axis('ArrowUp','ArrowDown')*dt*1.6,-1.45,1.45);
