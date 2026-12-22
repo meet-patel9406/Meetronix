@@ -1,5 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {furnish, makeGlow, installAtmosphere} from './atmosphere.js';
+import {installGiftBox} from './gift.js';
+import {installYard} from './yard.js';
+import {createLoader} from './loader.js';
+
+const loader = createLoader();
 
 const canvas = document.querySelector('canvas');
 const handheld=matchMedia('(any-pointer: coarse)').matches;
@@ -16,7 +21,7 @@ gpu.shadowMap.enabled=true;
 gpu.shadowMap.type=T.PCFSoftShadowMap;
 gpu.shadowMap.autoUpdate=false;
 world.background = new T.Color(0x18243a);
-const camera = new T.PerspectiveCamera(72, 1, .035, 95);
+const camera = new T.PerspectiveCamera(72, 1, .035, 160);
 camera.rotation.order = 'YXZ';
 const fill = new T.HemisphereLight(0xffe6c7, 0x856645, .45);
 const moon = new T.DirectionalLight(0xb8d4ff, .48);
@@ -32,22 +37,55 @@ const mantel=new T.PointLight(0xffc68c,1.2,4);
 mantel.position.set(1,1.58,-2.85);
 world.add(reading,reading.target,mantel);
 const glow=makeGlow();
-const streetLamp=new T.PointLight(0xffcf83,14,13);
-streetLamp.position.set(-3.6,2.64,-18.6);world.add(streetLamp);
+const streetLamp=new T.PointLight(0xffcf83,16,16);
+streetLamp.position.set(-3.6,2.72,-18.15);world.add(streetLamp);
 const snowGeometry = new T.BufferGeometry();
-const flakes = new Float32Array((handheld?280:520) * 3);
-for (let i=0;i<flakes.length;i+=3) {
-  flakes[i]=Math.random()*15-5; flakes[i+1]=Math.random()*8; flakes[i+2]=-5.4-Math.random()*9;
+const snowCount = handheld ? 220 : 380;
+const flakes = new Float32Array(snowCount * 3);
+const flakeMeta = new Float32Array(snowCount * 3); // [size, speed, phase]
+for (let i=0;i<snowCount;i++) {
+  flakes[i*3]=Math.random()*16-5.5;
+  flakes[i*3+1]=Math.random()*9;
+  flakes[i*3+2]=-5.35-Math.random()*10;
+  flakeMeta[i*3]=0.65+Math.random()*1.15;
+  flakeMeta[i*3+1]=0.38+Math.random()*0.46;
+  flakeMeta[i*3+2]=Math.random()*6.283;
 }
 snowGeometry.setAttribute('position',new T.BufferAttribute(flakes,3));
+snowGeometry.setAttribute('aMeta',new T.BufferAttribute(flakeMeta,3));
 const snowMaterial = new T.ShaderMaterial({
   uniforms:{time:{value:0}},
-  vertexShader:`uniform float time; void main(){
-    vec3 p=position; p.y=mod(p.y-time*.43,8.); p.x+=.15*sin(time+p.y+p.z);
-    vec4 eye=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*eye;
-    gl_PointSize=clamp(10./max(.1,-eye.z),1.,3.);
+  transparent:true,
+  depthWrite:false,
+  vertexShader:`attribute vec3 aMeta; uniform float time; varying float vRot; varying float vAlpha; void main(){
+    vec3 p=position;
+    float spd=aMeta.y, ph=aMeta.z;
+    p.y=mod(p.y-time*spd,9.);
+    p.x+=sin(time*.55+ph+p.y*.55)*.34+time*.04;
+    p.x=mod(p.x+5.5,16.)-5.5;
+    p.z+=cos(time*.42+ph)*.18;
+    vRot=time*(.5+spd*.8)+ph;
+    vec4 eye=modelViewMatrix*vec4(p,1.);
+    gl_Position=projectionMatrix*eye;
+    float dist=max(.5,-eye.z);
+    vAlpha=smoothstep(.5,1.8,dist)*(1.-smoothstep(11.,16.,dist));
+    gl_PointSize=clamp(aMeta.x*52./dist,2.,12.);
   }`,
-  fragmentShader:`void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(.77,.84,1.,1.);}`
+  fragmentShader:`varying float vRot; varying float vAlpha; void main(){
+    vec2 uv=gl_PointCoord-.5;
+    float c=cos(vRot), s=sin(vRot);
+    uv=mat2(c,-s,s,c)*uv;
+    float r=length(uv)*2.;
+    if(r>1.)discard;
+    float a=atan(uv.y,uv.x);
+    // Crisp 6-pointed crystalline snowflake with soft feathery barbs
+    float arms=abs(cos(a*3.));
+    float mainRay=pow(arms,10.)*(1.-smoothstep(.72,1.,r));
+    float barbs=pow(abs(cos(a*3.)),4.)*smoothstep(.25,.55,r)*(1.-smoothstep(.55,.88,r))*(.6+.4*sin(r*26.));
+    float core=exp(-r*r*14.)*.9;
+    float flake=clamp(mainRay*.95+barbs*.55+core,0.,1.);
+    gl_FragColor=vec4(.90,.95,1.,flake*vAlpha*.92);
+  }`
 });
 world.add(new T.Points(snowGeometry,snowMaterial));
 const primitives = {box:new T.BoxGeometry(), cyl:new T.CylinderGeometry(1,1,1,handheld?12:16), cone:new T.ConeGeometry(1,1,handheld?18:24), ell:new T.SphereGeometry(1,handheld?12:16,handheld?8:12)};
@@ -121,7 +159,7 @@ paint.onBeforeCompile = shader => {
 };
 const luminous = new T.MeshBasicMaterial();
 const warm = new T.MeshBasicMaterial({color:0xffc34f});
-let room, lamps, star, blockers=[], bounds, version='', lit=false;
+let room, lamps, star, blockers=[], bounds, version='', lit=false, giftBox, yard;
 let sceneData, atmosphere, bulbHalo, lightBytes, sequenceStart=0, transition=false, lastLevels, initialLevels, initialCue, lastCue, shownTime=13;
 const bulbColor=new T.Color();
 const haloMaterial=new T.PointsMaterial({map:glow,color:0xffffff,size:.09,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
@@ -202,6 +240,13 @@ function install(data){
   lightBytes=Uint8Array.from(atob(data.reference.levels),c=>c.charCodeAt(0));
   lastLevels=new Float32Array(data.bulbs.length);
   data.trimBulbs=furnish(data.parts);
+  // Replace flat placeholder exterior (backdrop, lone lamp box, low wall, single pine) with 3D village in outdoor.js;
+  // keep the window sill snowcap intact.
+  data.parts=data.parts.filter(p=>{
+    if(p[5]==='lamp')return false;
+    if(p[5]==='out')return p[4]==='snowcap'&&p[1][2]<6;
+    return true;
+  });
   const [x,y,z]=bounds;
   data.parts.push(['box',[x,0,-3],[x+.1,y,z],data.wall,'wall','shell'],['box',[0,0,-3.1],[x,y,-3],data.wall,'wall','shell']);
   blockers=[];
@@ -239,6 +284,11 @@ function install(data){
   const starGeometry=new T.ExtrudeGeometry(outline,{depth:.025,bevelEnabled:false});starGeometry.userData.local=true;
   star=new T.Mesh(starGeometry,warm);star.position.set(data.star[0],data.star[1],-data.star[2]);
   atmosphere=installAtmosphere(room,data,glow);
+  if(giftBox){giftBox.dispose();giftBox=null;}
+  giftBox=installGiftBox(world,camera,canvas,glow);
+  blockers.push(giftBox.blocker);
+  if(yard){yard.dispose();yard=null;}
+  yard=installYard(world,camera,canvas,glow);
   hearth.position.set(data.fire[0]+.4,.66,-data.fire[2]);
   treeLight.position.set(star.position.x+.8,1.9,star.position.z+.9);
   room.add(star,lamps);lightState();gpu.shadowMap.needsUpdate=true;
@@ -247,7 +297,7 @@ function install(data){
     camera.lookAt(data.look[0],data.look[1],-data.look[2]);
   }
 }
-let score,context,decoded,source,musicRequest=0,userMuted=false;
+let score,context,decoded,preloadedWav,source,musicRequest=0,userMuted=false;
 const sound=document.querySelector('#sound');
 function stopMusic(){
   musicRequest++;
@@ -260,9 +310,12 @@ async function startMusic(offset=0){
   try{
     context??=new (window.AudioContext||window.webkitAudioContext)();
     await context.resume();
-    decoded??=fetch('/meetpatel-private-work/xmas/sound.wav').then(r=>{
-      if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer();
-    }).then(bytes=>context.decodeAudioData(bytes));
+    decoded??=(preloadedWav
+      ? Promise.resolve(preloadedWav.slice(0))
+      : fetch('/meetpatel-private-work/xmas/sound.wav?v=original').then(r=>{
+          if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer();
+        })
+    ).then(bytes=>context.decodeAudioData(bytes));
     const buffer=await decoded;
     if(request!==musicRequest)return;
     if(source){source.stop();source.disconnect();}
@@ -286,18 +339,36 @@ function firstInteraction(e){
 }
 document.addEventListener('pointerup',firstInteraction);
 document.addEventListener('keydown',firstInteraction);
+async function waitFrames(n=2){
+  for(let i=0;i<n;i++)await new Promise(r=>requestAnimationFrame(r));
+}
 async function sync(){
+  const safety=setTimeout(()=>loader.finish(),12000);
   try{
+    loader.setProgress(18,'Loading room scene…');
+    const audioPromise=fetch('/meetpatel-private-work/xmas/sound.wav?v=original')
+      .then(r=>r.ok?r.arrayBuffer():null)
+      .then(buf=>{if(buf)preloadedWav=buf;})
+      .catch(()=>{});
     const response=await fetch('/meetpatel-private-work/xmas/room.json');
     if(response.status!==304){
       if(!response.ok)throw Error('Scene update failed. Check the last edit to livingroom.py.');
+      loader.setProgress(42,'Decorating cottage & snowy village…');
       const data=await response.json();install(data);version=response.headers.get('ETag');
       const changed=score&&score!==data.score;
       score=data.score;
       if(changed){decoded=null;if(source)startMusic(lit||transition?shownTime:0);}
     }
+    loader.setProgress(68,'Preparing music box & handwritten fonts…');
+    await Promise.race([
+      Promise.all([audioPromise, document.fonts?document.fonts.ready:Promise.resolve()]),
+      new Promise(r=>setTimeout(r,6000)),
+    ]);
+    loader.setProgress(88,'Lighting the candles & fairy lights…');
+    await waitFrames(3);
     error.textContent='';
   }catch(e){error.textContent=e.message;}
+  finally{clearTimeout(safety);loader.finish();}
 }
 sync();
 const keys=new Set();
@@ -334,6 +405,7 @@ stick.onpointerdown=e=>{
 function resetTouch(){stickId=null;stickX=stickY=walkX=walkY=0;knob.style.transform='';}
 stick.onpointermove=steer;stick.onlostpointercapture=resetTouch;addEventListener('blur',resetTouch);
 function open(x,z){
+  if(yard?.isOutside())return yard.canWalk(x,z);
   const r=.13;
   return x>r&&x<bounds[0]-r&&z>-bounds[2]+r&&z<3-r&&!blockers.some(([a,b,c,d])=>x>a-r&&x<b+r&&z>c-r&&z<d+r);
 }
@@ -354,6 +426,8 @@ function draw(now){
     const x=p.x+step*(s*Math.cos(yaw)-f*Math.sin(yaw)),z=p.z+step*(-s*Math.sin(yaw)-f*Math.cos(yaw));
     if(open(x,p.z))p.x=x;if(open(p.x,z))p.z=z;
     updateLights(now*.001);
+    giftBox?.update(now*.001,dt);
+    yard?.update(now*.001,dt);
   }
   gpu.render(world,camera);count++;
   if(now-sample>=1200){
