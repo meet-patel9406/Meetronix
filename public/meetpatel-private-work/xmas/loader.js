@@ -11,7 +11,7 @@ export function createLoader() {
     const link = document.createElement('link');
     link.id = 'meet-hw-fonts';
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap';
     document.head.appendChild(link);
   }
 
@@ -181,7 +181,7 @@ export function createLoader() {
       <div class="xl-star">✦</div>
     </div>
     <h1 class="xl-title">Christmas Eve</h1>
-    <div class="xl-sub">✦ &nbsp; For Krushali &nbsp; ✦</div>
+    <div class="xl-sub">✦ &nbsp; A Special Gift &nbsp; ✦</div>
     <div class="xl-bar-wrap"><div class="xl-bar"></div></div>
     <div class="xl-status"><span class="xl-msg">Preparing the room…</span><span class="xl-pct">6%</span></div>
   `;

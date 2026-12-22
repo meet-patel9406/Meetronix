@@ -41,14 +41,14 @@ const glow=makeGlow();
 const streetLamp=new T.PointLight(0xffcf83,16,16);
 streetLamp.position.set(-3.6,2.72,-18.15);world.add(streetLamp);
 const snowGeometry = new T.BufferGeometry();
-const snowCount = handheld ? 220 : 380;
+const snowCount = handheld ? 240 : 420;
 const flakes = new Float32Array(snowCount * 3);
 const flakeMeta = new Float32Array(snowCount * 3); // [size, speed, phase]
 for (let i=0;i<snowCount;i++) {
   flakes[i*3]=Math.random()*16-5.5;
   flakes[i*3+1]=Math.random()*9;
   flakes[i*3+2]=-5.35-Math.random()*10;
-  flakeMeta[i*3]=0.65+Math.random()*1.15;
+  flakeMeta[i*3]=0.55+Math.random()*0.85;
   flakeMeta[i*3+1]=0.38+Math.random()*0.46;
   flakeMeta[i*3+2]=Math.random()*6.283;
 }
@@ -70,7 +70,7 @@ const snowMaterial = new T.ShaderMaterial({
     gl_Position=projectionMatrix*eye;
     float dist=max(.5,-eye.z);
     vAlpha=smoothstep(.5,1.8,dist)*(1.-smoothstep(11.,16.,dist));
-    gl_PointSize=clamp(aMeta.x*52./dist,2.,12.);
+    gl_PointSize=clamp(aMeta.x*16./dist,1.5,5.5);
   }`,
   fragmentShader:`varying float vRot; varying float vAlpha; void main(){
     vec2 uv=gl_PointCoord-.5;
@@ -79,13 +79,12 @@ const snowMaterial = new T.ShaderMaterial({
     float r=length(uv)*2.;
     if(r>1.)discard;
     float a=atan(uv.y,uv.x);
-    // Crisp 6-pointed crystalline snowflake with soft feathery barbs
+    // Delicate natural snow grain with subtle 6-pointed crystalline shimmer
     float arms=abs(cos(a*3.));
-    float mainRay=pow(arms,10.)*(1.-smoothstep(.72,1.,r));
-    float barbs=pow(abs(cos(a*3.)),4.)*smoothstep(.25,.55,r)*(1.-smoothstep(.55,.88,r))*(.6+.4*sin(r*26.));
-    float core=exp(-r*r*14.)*.9;
-    float flake=clamp(mainRay*.95+barbs*.55+core,0.,1.);
-    gl_FragColor=vec4(.90,.95,1.,flake*vAlpha*.92);
+    float crystal=pow(arms,8.)*(1.-smoothstep(.45,1.,r))*.35;
+    float core=exp(-r*r*4.8);
+    float flake=clamp(core+crystal,0.,1.);
+    gl_FragColor=vec4(.92,.96,1.,flake*vAlpha*.85);
   }`
 });
 world.add(new T.Points(snowGeometry,snowMaterial));
@@ -378,10 +377,13 @@ async function sync(){
     ]);
     loader.setProgress(88,'Lighting the candles & fairy lights…');
     await waitFrames(3);
-    if(!userMuted)startMusic(0);
     error.textContent='';
   }catch(e){error.textContent=e.message;}
-  finally{clearTimeout(safety);loader.finish();}
+  finally{
+    clearTimeout(safety);
+    loader.finish();
+    if(!userMuted)startMusic(0);
+  }
 }
 sync();
 const keys=new Set();

@@ -60,42 +60,53 @@ function letteredGreeting(group) {
   const canvas = document.createElement('canvas');
   canvas.width = 1536; canvas.height = 640;
   const c = canvas.getContext('2d');
-  const gold = c.createLinearGradient(0, 140, 0, 490);
-  [[0, '#deb06c'], [.36, '#ffedbd'], [.6, '#dba556'], [.84, '#fff1c4'], [1, '#bf8544']].forEach(([at, color]) => gold.addColorStop(at, color));
-  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  function lettering(line, size, y) {
-    c.font = size + 'px "Edwardian Script ITC", "Gabriola", Georgia, serif';
-    c.lineWidth = 3.8; c.strokeStyle = '#d3a264'; c.strokeText(line, 768, y, 1260);
-    c.fillStyle = gold; c.fillText(line, 768, y, 1260);
-  }
-  lettering('Merry Christmas', 197, 280);
-  lettering('Krushali', 266, 471);
-  // Engraved scrolls, paired holly sprigs and a North Star.
-  c.strokeStyle = '#d2a961'; c.lineWidth = 2.8;
-  for (const side of [-1, 1]) {
-    c.save(); c.translate(768, 512); c.scale(side, 1);
-    c.beginPath(); c.moveTo(18, 0); c.bezierCurveTo(100, -30, 234, 29, 333, -8);
-    c.bezierCurveTo(378, -29, 347, -44, 329, -29); c.stroke();
-    c.restore();
-    c.save(); c.translate(768 + side * 575, 285); c.scale(side, 1);
-    c.strokeStyle = '#a88447'; c.beginPath(); c.moveTo(-18, 80); c.quadraticCurveTo(37, 15, 39, -85); c.stroke();
-    for (let i = 0; i < 7; i++) {
-      const y = 49 - i * 18, x = 12 + i * 3, d = i % 2 ? 1 : -1;
-      c.fillStyle = i % 2 ? '#63825b' : '#446947'; c.beginPath(); c.moveTo(x, y);
-      c.quadraticCurveTo(x + d * 28, y - 4, x + d * 37, y - 28); c.quadraticCurveTo(x + d * 11, y - 27, x, y); c.fill();
-    }
-    for (const [x, y] of [[12, 34], [25, 31], [19, 21], [30, -41], [39, -46]]) {
-      c.fillStyle = '#b9443f'; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill();
-    }
-    c.restore();
-  }
-  function star(x, y, r) {
-    c.fillStyle = gold; c.beginPath();
-    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rad = i % 2 ? r * .20 : r; c.lineTo(x + Math.sin(a) * rad, y + Math.cos(a) * rad); }
-    c.closePath(); c.fill();
-  }
-  star(768, 95, 30); star(768, 513, 12); star(702, 98, 7); star(834, 98, 7);
   const texture = new T.CanvasTexture(canvas);
+
+  function draw(name = 'Krushali') {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    const gold = c.createLinearGradient(0, 140, 0, 490);
+    [[0, '#deb06c'], [.36, '#ffedbd'], [.6, '#dba556'], [.84, '#fff1c4'], [1, '#bf8544']].forEach(([at, color]) => gold.addColorStop(at, color));
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    function lettering(line, size, y) {
+      c.font = size + 'px "Edwardian Script ITC", "Great Vibes", "Gabriola", Georgia, serif';
+      c.lineWidth = 3.8; c.strokeStyle = '#d3a264'; c.strokeText(line, 768, y, 1260);
+      c.fillStyle = gold; c.fillText(line, 768, y, 1260);
+    }
+    lettering('Merry Christmas', 197, 280);
+    lettering(name, 266, 471);
+    // Engraved scrolls, paired holly sprigs and a North Star.
+    c.strokeStyle = '#d2a961'; c.lineWidth = 2.8;
+    for (const side of [-1, 1]) {
+      c.save(); c.translate(768, 512); c.scale(side, 1);
+      c.beginPath(); c.moveTo(18, 0); c.bezierCurveTo(100, -30, 234, 29, 333, -8);
+      c.bezierCurveTo(378, -29, 347, -44, 329, -29); c.stroke();
+      c.restore();
+      c.save(); c.translate(768 + side * 575, 285); c.scale(side, 1);
+      c.strokeStyle = '#a88447'; c.beginPath(); c.moveTo(-18, 80); c.quadraticCurveTo(37, 15, 39, -85); c.stroke();
+      for (let i = 0; i < 7; i++) {
+        const y = 49 - i * 18, x = 12 + i * 3, d = i % 2 ? 1 : -1;
+        c.fillStyle = i % 2 ? '#63825b' : '#446947'; c.beginPath(); c.moveTo(x, y);
+        c.quadraticCurveTo(x + d * 28, y - 4, x + d * 37, y - 28); c.quadraticCurveTo(x + d * 11, y - 27, x, y); c.fill();
+      }
+      for (const [x, y] of [[12, 34], [25, 31], [19, 21], [30, -41], [39, -46]]) {
+        c.fillStyle = '#b9443f'; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    }
+    function star(x, y, r) {
+      c.fillStyle = gold; c.beginPath();
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rad = i % 2 ? r * .20 : r; c.lineTo(x + Math.sin(a) * rad, y + Math.cos(a) * rad); }
+      c.closePath(); c.fill();
+    }
+    star(768, 95, 30); star(768, 513, 12); star(702, 98, 7); star(834, 98, 7);
+    texture.needsUpdate = true;
+  }
+
+  draw('Krushali');
+  if (document.fonts) {
+    document.fonts.load('200px "Great Vibes"').then(() => draw('Krushali')).catch(() => {});
+    document.fonts.ready.then(() => draw('Krushali')).catch(() => {});
+  }
   const material = new T.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { ink: { value: texture }, reveal: { value: 1 } },
     vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',

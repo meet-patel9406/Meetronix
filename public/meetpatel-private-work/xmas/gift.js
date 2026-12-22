@@ -29,7 +29,7 @@ function injectStyles() {
     const link = document.createElement('link');
     link.id = 'meet-hw-fonts';
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap';
     document.head.appendChild(link);
   }
   if (document.getElementById('meet-gift-styles')) return;
@@ -215,7 +215,7 @@ function injectStyles() {
       margin-bottom: 10px;
     }
     .gm-sheet-head {
-      font-family: "Gabriola", "Edwardian Script ITC", Georgia, serif;
+      font-family: "Gabriola", "Edwardian Script ITC", "Great Vibes", "Dancing Script", Georgia, serif;
       font-size: 32px;
       line-height: 1;
       color: #82201d;
@@ -273,7 +273,7 @@ function injectStyles() {
       text-align: center;
       z-index: 4;
       pointer-events: none;
-      font-family: "Gabriola", "Edwardian Script ITC", Georgia, serif;
+      font-family: "Gabriola", "Edwardian Script ITC", "Great Vibes", "Dancing Script", Georgia, serif;
       font-size: 27px;
       line-height: 1;
       color: #6a3e1c;
@@ -733,15 +733,24 @@ export function installGiftBox(world, camera, canvas, glow) {
     }
   }));
 
-  const tagTex = trackT(makeCanvasTex(256, 128, (ctx, w, h) => {
+  const tagCanvas = document.createElement('canvas');
+  tagCanvas.width = 256;
+  tagCanvas.height = 128;
+  const tagTex = trackT(new T.CanvasTexture(tagCanvas));
+  tagTex.colorSpace = T.SRGBColorSpace;
+  const drawGiftTag = (name = 'Krushali') => {
+    const ctx = tagCanvas.getContext('2d');
+    const w = tagCanvas.width, h = tagCanvas.height;
     ctx.fillStyle = '#fff3d6'; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = '#c49348'; ctx.lineWidth = 6; ctx.strokeRect(8, 8, w - 16, h - 16);
     ctx.fillStyle = '#7c1a1b'; ctx.font = 'italic bold 30px Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('For Krushali ♥', w / 2, h / 2 - 14);
+    ctx.fillText(`For ${name} ♥`, w / 2, h / 2 - 14, 224);
     ctx.fillStyle = '#5e3c24'; ctx.font = '20px Georgia, serif';
     ctx.fillText('from Meet', w / 2, h / 2 + 24);
-  }));
+    tagTex.needsUpdate = true;
+  };
+  drawGiftTag('Krushali');
 
   const boxMat = trackM(new T.MeshStandardMaterial({
     map: wrapTex, roughness: 0.52, metalness: 0.08,

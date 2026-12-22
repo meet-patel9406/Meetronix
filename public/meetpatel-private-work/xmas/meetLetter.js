@@ -7,7 +7,7 @@ function injectHandwrittenFontsAndStyles() {
     const link = document.createElement('link');
     link.id = 'meet-hw-fonts';
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&display=swap';
     document.head.appendChild(link);
   }
   if (document.getElementById('meet-hw-styles')) return;
