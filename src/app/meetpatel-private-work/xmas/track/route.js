@@ -72,6 +72,13 @@ export async function POST(request) {
     } else if (event === 'outdoor_letter_opened') {
       row.outdoor_letter_opened = true;
       row.outdoor_letter_opened_at = now;
+    } else if (event === 'time_update') {
+      if (typeof body.indoorSeconds === 'number' && body.indoorSeconds >= 0) {
+        row.indoor_seconds = Math.floor(body.indoorSeconds);
+      }
+      if (typeof body.outdoorSeconds === 'number' && body.outdoorSeconds >= 0) {
+        row.outdoor_seconds = Math.floor(body.outdoorSeconds);
+      }
     } else if (event !== 'entered') {
       return NextResponse.json({ ok: false, error: 'Unknown event' }, { status: 400 });
     }

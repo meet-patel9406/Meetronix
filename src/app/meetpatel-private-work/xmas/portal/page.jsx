@@ -31,6 +31,14 @@ function formatTime(value) {
   }
 }
 
+function formatDuration(totalSeconds) {
+  const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  if (mins === 0) return `${rem}s`;
+  return `${mins}m ${rem}s`;
+}
+
 function StatusPill({ opened, time }) {
   if (opened) {
     return (
@@ -295,6 +303,17 @@ export default function XmasPortalPage() {
                     <div className="text-xs text-[#bfa98c] w-full">Outdoor Meet Letter:</div>
                     <StatusPill opened={v.outdoor_letter_opened} time={v.outdoor_letter_opened_at} />
                   </div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#d8c6ab]">
+                    <span className="rounded-full border border-[#e7c587]/20 bg-[#251b15] px-2.5 py-1">
+                      Room: <strong className="text-[#fff3dc]">{formatDuration(v.indoor_seconds)}</strong>
+                    </span>
+                    <span className="rounded-full border border-[#e7c587]/20 bg-[#251b15] px-2.5 py-1">
+                      Outside: <strong className="text-[#fff3dc]">{formatDuration(v.outdoor_seconds)}</strong>
+                    </span>
+                    <span className="rounded-full border border-[#e7c587]/20 bg-[#251b15] px-2.5 py-1">
+                      Total: <strong className="text-[#f3d49b]">{formatDuration((v.indoor_seconds || 0) + (v.outdoor_seconds || 0))}</strong>
+                    </span>
+                  </div>
                   <div className="flex justify-end pt-1">
                     <button
                       type="button"
@@ -330,6 +349,7 @@ export default function XmasPortalPage() {
                   <th className="px-5 py-4">Indoor Gift Letter</th>
                   <th className="px-5 py-4">Outdoor Meet Letter</th>
                   <th className="px-5 py-4">Both Letters</th>
+                  <th className="px-5 py-4">Time (Room / Outside)</th>
                   <th className="px-5 py-4">Device</th>
                   <th className="px-5 py-4">Entered At</th>
                   <th className="px-5 py-4 text-right">Action</th>
@@ -338,13 +358,13 @@ export default function XmasPortalPage() {
               <tbody className="divide-y divide-[#e7c587]/10">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-12 text-center text-[#b9a489]">
+                    <td colSpan={8} className="px-5 py-12 text-center text-[#b9a489]">
                       Loading visitors…
                     </td>
                   </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-12 text-center text-[#b9a489]">
+                    <td colSpan={8} className="px-5 py-12 text-center text-[#b9a489]">
                       No visitors recorded yet.
                     </td>
                   </tr>
@@ -391,6 +411,18 @@ export default function XmasPortalPage() {
                               0 of 2
                             </span>
                           )}
+                        </td>
+                        <td className="px-5 py-4 text-xs text-[#dfd0b8]">
+                          <div className="space-y-0.5">
+                            <div>
+                              Room: <strong className="text-[#fff5e2]">{formatDuration(v.indoor_seconds)}</strong>
+                              {' · '}
+                              Outside: <strong className="text-[#fff5e2]">{formatDuration(v.outdoor_seconds)}</strong>
+                            </div>
+                            <div className="text-[11px] text-[#b49d80]">
+                              Total: {formatDuration((v.indoor_seconds || 0) + (v.outdoor_seconds || 0))}
+                            </div>
+                          </div>
                         </td>
                         <td className="px-5 py-4 text-xs text-[#cbb89d]">
                           <span className="inline-flex items-center gap-1.5">

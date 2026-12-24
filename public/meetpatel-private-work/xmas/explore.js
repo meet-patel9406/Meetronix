@@ -495,3 +495,20 @@ function draw(now){
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+
+// Track time spent inside the room vs outside in the yard (in seconds)
+let indoorSec=0,outdoorSec=0,lastSentIn=-1,lastSentOut=-1,ticks=0;
+function flushTime(force=false){
+  if(!room)return;
+  if(!force&&indoorSec===lastSentIn&&outdoorSec===lastSentOut)return;
+  lastSentIn=indoorSec;lastSentOut=outdoorSec;
+  trackEvent('time_update',{indoorSeconds:indoorSec,outdoorSeconds:outdoorSec});
+}
+setInterval(()=>{
+  if(!room||document.hidden||document.getElementById('xmas-welcome'))return;
+  if(yard?.isOutside())outdoorSec++;
+  else indoorSec++;
+  if(++ticks%5===0)flushTime();
+},1000);
+addEventListener('visibilitychange',()=>{if(document.hidden)flushTime(true);});
+addEventListener('pagehide',()=>flushTime(true));
