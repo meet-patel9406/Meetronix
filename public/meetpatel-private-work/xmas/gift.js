@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.min.js';
+import { trackEvent } from './tracker.js';
 
 // Big cute interactive gift box positioned right beneath "Merry Christmas Krushali"
 // on the greeting wall (Three.js space: x = 0.40, y = 0.002, z = +0.52).
@@ -658,7 +659,22 @@ function buildOverlay(onClose) {
     timers.push(setTimeout(() => modal.classList.add('card-read'), 1980));
   };
 
+  const syncVisitorName = () => {
+    const name = window.__xmasVisitorName || 'Krushali';
+    modal.setAttribute('aria-label', `Christmas letter from Meet to ${name}`);
+    const sh = modal.querySelector('.gm-sheet-head');
+    if (sh) sh.textContent = `Dear ${name},`;
+    const envTo = modal.querySelector('.gm-env-to');
+    if (envTo) envTo.textContent = `For ${name}`;
+    const sal = modal.querySelector('.gm-salutation');
+    if (sal) sal.textContent = `Dear ${name},`;
+    const wish = modal.querySelector('.gm-wish');
+    if (wish) wish.textContent = `Merry Christmas, ${name}.`;
+  };
+
   const openModal = () => {
+    syncVisitorName();
+    trackEvent('indoor_letter_opened');
     modal.classList.add('show');
     requestAnimationFrame(() => {
       modal.classList.add('visible');
@@ -750,7 +766,8 @@ export function installGiftBox(world, camera, canvas, glow) {
     ctx.fillText('from Meet', w / 2, h / 2 + 24);
     tagTex.needsUpdate = true;
   };
-  drawGiftTag('Krushali');
+  drawGiftTag(window.__xmasVisitorName || 'Krushali');
+  window.__xmasUpdateGiftTag = drawGiftTag;
 
   const boxMat = trackM(new T.MeshStandardMaterial({
     map: wrapTex, roughness: 0.52, metalness: 0.08,
@@ -994,7 +1011,7 @@ export function installGiftBox(world, camera, canvas, glow) {
       haloMat.opacity = (opened ? 0.68 : 0.42) + 0.12 * Math.sin(time * 2.8);
 
       // Project funny floating popup cleanly above the 3D gift box
-      if (ui.isOpen() || window.__xmasOutside) {
+      if (ui.isOpen() || window.__xmasOutside || document.getElementById('xmas-welcome')) {
         ui.popup.style.display = 'none';
         return;
       }

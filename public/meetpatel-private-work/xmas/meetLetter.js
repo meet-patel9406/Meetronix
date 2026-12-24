@@ -1,3 +1,5 @@
+import { trackEvent } from './tracker.js';
+
 // Handwritten stationery envelope & letter modal for Meet's outdoor gift to Krushali.
 // Loads genuine handwritten cursive Google Fonts (Caveat + Dancing Script) with cozy fallbacks.
 // Exact verbatim text from Meet, lightly ruled ivory paper, zero scrollbars on desktop.
@@ -291,6 +293,13 @@ export function createMeetLetterUI(onClose) {
 
   let timer = null;
   const open = () => {
+    const name = window.__xmasVisitorName || 'Krushali';
+    modal.setAttribute('aria-label', `Handwritten letter from Meet to ${name}`);
+    const openEl = modal.querySelector('.ml-open');
+    if (openEl) openEl.textContent = `To ${name},`;
+    const merryEl = modal.querySelector('.ml-merry');
+    if (merryEl) merryEl.textContent = `Merry Christmas, ${name}.`;
+    trackEvent('outdoor_letter_opened');
     clearTimeout(timer);
     modal.classList.add('show');
     requestAnimationFrame(() => {

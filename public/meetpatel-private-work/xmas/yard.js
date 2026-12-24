@@ -983,7 +983,7 @@ export function installYard(world, camera, canvas, glow, getState) {
           const sub = doorPopup.querySelector('.dp-sub');
           if (sub) sub.textContent = DOOR_QUIPS[quipIdx];
         }
-        const modalOpen = !!document.querySelector('#gift-modal.show');
+        const modalOpen = !!document.querySelector('#gift-modal.show') || !!document.getElementById('xmas-welcome');
         if (modalOpen) {
           doorPopup.style.display = 'none';
         } else {

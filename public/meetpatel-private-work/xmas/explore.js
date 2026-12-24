@@ -3,6 +3,10 @@ import {furnish, makeGlow, installAtmosphere} from './atmosphere.js';
 import {installGiftBox} from './gift.js';
 import {installYard} from './yard.js';
 import {createLoader} from './loader.js';
+import {askVisitorDetails} from './welcome.js';
+import {trackEvent} from './tracker.js';
+
+trackEvent('entered');
 
 const loader = createLoader();
 
@@ -382,12 +386,29 @@ async function sync(){
   finally{
     clearTimeout(safety);
     loader.finish();
-    if(!userMuted)startMusic(0);
+    const isKrushRoute=/\/meetpatel-private-work\/xmas\/krush\/?$/i.test(location.pathname);
+    if(isKrushRoute){
+      window.__xmasVisitorName='Krushali';
+      window.__xmasUpdateWallName?.('Krushali');
+      window.__xmasUpdateGiftTag?.('Krushali');
+      trackEvent('name_submitted', {name:'Krushali'});
+      if(!userMuted)startMusic(0);
+    }else{
+      askVisitorDetails().then(({name, choice})=>{
+        window.__xmasVisitorName=name;
+        window.__xmasVisitorChoice=choice;
+        window.__xmasUpdateWallName?.(name);
+        window.__xmasUpdateGiftTag?.(name);
+        trackEvent('name_submitted', {name, choice});
+        if(!userMuted)startMusic(0);
+      });
+    }
   }
 }
 sync();
 const keys=new Set();
 addEventListener('keydown',e=>{
+  if(document.getElementById('xmas-welcome'))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='KeyL'&&!e.repeat)toggle();
   if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code);}

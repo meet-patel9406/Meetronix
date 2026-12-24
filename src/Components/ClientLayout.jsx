@@ -43,15 +43,17 @@ import { usePathname } from 'next/navigation';
 export default function ClientLayout({ children }) {
     const pathname = usePathname();
     const isEngineering = pathname?.startsWith('/engineering');
-    const [loading, setLoading] = useState(!isEngineering);
+    const isPrivateWork = pathname?.startsWith('/meetpatel-private-work');
+    const isStandalone = isEngineering || isPrivateWork;
+    const [loading, setLoading] = useState(!isStandalone);
 
     useEffect(() => {
-        if (isEngineering) {
+        if (isStandalone) {
             setLoading(false);
         }
-    }, [isEngineering]);
+    }, [isStandalone]);
 
-    if (isEngineering) {
+    if (isStandalone) {
         return (
             <div className="min-h-screen bg-[#0a0a0c] text-white">
                 <main>{children}</main>

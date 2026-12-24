@@ -56,6 +56,14 @@ const nextConfig = {
         destination: '/meetpatel-private-work/xmas/index.html',
       },
       {
+        source: '/meetpatel-private-work/xmas/krush',
+        destination: '/meetpatel-private-work/xmas/index.html',
+      },
+      {
+        source: '/meetpatel-private-work/xmas/krush/',
+        destination: '/meetpatel-private-work/xmas/index.html',
+      },
+      {
         source: '/api/:path*',
         destination: 'http://3.110.19.162:4000/api/:path*',
       },

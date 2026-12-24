@@ -102,10 +102,11 @@ function letteredGreeting(group) {
     texture.needsUpdate = true;
   }
 
-  draw('Krushali');
+  draw(window.__xmasVisitorName || 'Krushali');
+  window.__xmasUpdateWallName = draw;
   if (document.fonts) {
-    document.fonts.load('200px "Great Vibes"').then(() => draw('Krushali')).catch(() => {});
-    document.fonts.ready.then(() => draw('Krushali')).catch(() => {});
+    document.fonts.load('200px "Great Vibes"').then(() => draw(window.__xmasVisitorName || 'Krushali')).catch(() => {});
+    document.fonts.ready.then(() => draw(window.__xmasVisitorName || 'Krushali')).catch(() => {});
   }
   const material = new T.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { ink: { value: texture }, reveal: { value: 1 } },
