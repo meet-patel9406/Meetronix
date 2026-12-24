@@ -92,3 +92,33 @@ export async function POST(request) {
     );
   }
 }
+
+export async function DELETE(request) {
+  const client = getSupabaseClient();
+  if (!client) {
+    return NextResponse.json({ ok: false, configured: false }, { status: 400 });
+  }
+
+  try {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+    const sessionId = searchParams.get('sessionId');
+    if (!id && !sessionId) {
+      return NextResponse.json({ ok: false, error: 'Missing id or sessionId' }, { status: 400 });
+    }
+
+    const query = client.from('xmas_visitors').delete();
+    const { error } = id ? await query.eq('id', id) : await query.eq('session_id', sessionId);
+
+    if (error) {
+      return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return NextResponse.json(
+      { ok: false, error: err?.message || 'Failed to delete record' },
+      { status: 400 }
+    );
+  }
+}
