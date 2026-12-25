@@ -386,12 +386,17 @@ async function sync(){
   finally{
     clearTimeout(safety);
     loader.finish();
-    const isKrushRoute=/\/meetpatel-private-work\/xmas\/krush\/?$/i.test(location.pathname);
-    if(isKrushRoute){
-      window.__xmasVisitorName='Krushali';
-      window.__xmasUpdateWallName?.('Krushali');
-      window.__xmasUpdateGiftTag?.('Krushali');
-      trackEvent('name_submitted', {name:'Krushali'});
+    const match=location.pathname.match(/\/meetpatel-private-work\/xmas\/([^/]+)\/?$/i);
+    const rawSeg=match?decodeURIComponent(match[1]).trim():'';
+    const isDirectName=Boolean(rawSeg&&!/^index\.html$/i.test(rawSeg));
+    if(isDirectName){
+      const urlName=/^krush$/i.test(rawSeg)
+        ?'Krushali'
+        :rawSeg.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+      window.__xmasVisitorName=urlName;
+      window.__xmasUpdateWallName?.(urlName);
+      window.__xmasUpdateGiftTag?.(urlName);
+      trackEvent('name_submitted', {name:urlName});
       if(!userMuted)startMusic(0);
     }else{
       askVisitorDetails().then(({name, choice})=>{

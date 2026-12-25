@@ -56,11 +56,11 @@ const nextConfig = {
         destination: '/meetpatel-private-work/xmas/index.html',
       },
       {
-        source: '/meetpatel-private-work/xmas/krush',
+        source: '/meetpatel-private-work/xmas/:name((?!portal$|track$)[^./]+)',
         destination: '/meetpatel-private-work/xmas/index.html',
       },
       {
-        source: '/meetpatel-private-work/xmas/krush/',
+        source: '/meetpatel-private-work/xmas/:name((?!portal$|track$)[^./]+)/',
         destination: '/meetpatel-private-work/xmas/index.html',
       },
       {
